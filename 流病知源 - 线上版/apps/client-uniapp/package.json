@@ -1,0 +1,31 @@
+{
+  "name": "client-uniapp",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync:weui": "node scripts/sync-weui.mjs",
+    "check:weui": "node scripts/check-weui.mjs",
+    "typecheck": "vue-tsc --noEmit",
+    "test:unit": "vitest",
+    "build:mp-weixin": "node scripts/sync-weui.mjs && uni build -p mp-weixin"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-5030920261208003",
+    "@dcloudio/uni-components": "3.0.0-5030920261208003",
+    "@dcloudio/uni-mp-weixin": "3.0.0-5030920261208003",
+    "@liubing/contracts": "workspace:*",
+    "pinia": "^2.2.6",
+    "vue": "3.4.21",
+    "weui-miniprogram": "1.5.6"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.4.32",
+    "@dcloudio/vite-plugin-uni": "3.0.0-5030920261208003",
+    "@types/node": "^22.10.1",
+    "typescript": "^5.7.3",
+    "vite": "5.2.8",
+    "vitest": "^2.1.8",
+    "vue-tsc": "^2.2.0"
+  }
+}
