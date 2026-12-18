@@ -71,3 +71,5 @@ EMBED_MODEL=BAAI/bge-m3 python3 etl/embed_chunks.py --dry-run # 先看待算清�
 评测扩至296题（原86+holdout30+expanded180，老百姓多角色口语为主）。188病种补「老百姓说法」并入知识块后魔搭GPU重算向量。
 混合路（BM25+向量RRF，门槛0.55）实测：总265/296=89.5%（原86题84、holdout17/30、expanded164/180），较补字段前228/296明显提升。
 未全过：剩余31题多为近似病种混淆（霍乱vs副溶血弧菌、华支睾吸虫vs后睾吸虫等）与库外拒答（过敏性鼻炎/湿疹/痛风最大余弦仍>0.55），下一步需reranker或领域分类前置。引用忠实度评测待接LLM后做。
+
+reranker重排（bge-reranker-v2-m3，魔搭GPU，Top20候选，logit门-2）：296题275/296=92.9%（原86题83、holdout21/30、expanded171/180）。启用：设RERANK_MODEL_PATH指向模型目录。剩余21题为近似病种混淆与个别库外题。
