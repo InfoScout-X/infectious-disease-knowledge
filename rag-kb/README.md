@@ -7,7 +7,11 @@
 - **切块 315 块**：FEATURED_36 108 块（36 病 × ORIGIN/CLINICAL/EVENTS）+ BRIEF_148 148 块 + APPENDIX_4 4 块 + TIMELINE 47 块 + OVERVIEW 8 块。
 - **对账 188/188**：catalog.csv 188 行与 03/04 标题 100% 对应，对不上 ETL 报错退出；03 每病 7 字段无缺失。
 - **向量：待生成（排队中）**。等黔遗智承 GPU 任务跑完后，用 BGE-M3（1024 维）生成 `data/embeddings.jsonl`；在此之前检索只有 BM25 路。**铁律：离线建库与在线提问必须用完全相同的 Embedding 模型和维度，换模型必须全量重算。**
-- **评测（仅 BM25 路，40 题）**：Recall@5 26/26=100%，口语/法规/边界三类各 10/10；拒答 6/10——BM25 归一分对无关问题（糖尿病、腰椎间盘等）的门槛校准偏松，这是已知短板，向量路 S_ev（余弦）≥0.35 门槛就绪后复测。
+- **评测（仅 BM25 路，86 题）**：Recall@5 72/72=100%，口语症状映射/法规历史/边界隔离各 10/10，老百姓多角色口语题 46/46；拒答 6/10——BM25 归一分对无关问题（糖尿病、腰椎间盘、近视手术、高血压）的门槛校准偏松，这是已知短板，向量路 S_ev（余弦）≥0.35 门槛就绪后复测。
+
+## 评测设计：站在老百姓角度（BOSS 2026-12-18 要求）
+
+不是每个人都能说出专业名词、描述得很详细，所以评测新增 `persona_colloquial` 类 46 题，按不同文化程度和生活场景分角色出题：农村老人（方言味、比喻、民间叫法如打摆子/蛇缠腰）、农民/养殖户（接生羊羔、剥病死牛、稻田疫水等暴露场景）、建筑工人/外卖骑手、宝妈替孩子问、中学生、大学生、办公室白领、司机/常出差的、少数民族地区居民、文化程度低只会描述难受在哪的人。铁律：**题面严禁出现期望病名和医学术语**，只描述感受、场景、时间线和误解（「是不是上火」「是不是吃坏肚子」）；覆盖重点 36 种中的 31 种 + 简卡 15 种（如疥疮、恙虫病、带状疱疹）。基线（扩词典前）该类仅 19/46=41.3%——长口语题噪声 bigram 把期望块稀释出 Top5；改进靠通用领域词典（民间叫法/口语症状/暴露场景→医学词，如蛇缠腰→带状疱疹、蛋花汤→蛋花样便、里急后重对「拉不干净」）+ 扩展词加权，不是把题面塞进词典。改后 46/46，但这是 BM25+词典口径，向量路就绪后须用新题复测防过拟合。
 
 ## 六条规则怎么落地
 
@@ -29,7 +33,7 @@ python3 retrieval/hybrid_search.py "拉淘米水样大便"
 python3 retrieval/hybrid_search.py "2026年新增哪两个乙类传染病"
 python3 retrieval/hybrid_search.py "发烧脸上出疹子" --mode clue # 不得出现天花
 
-# 3. 评测（40 题：口语映射/法规历史/边界隔离/拒答）
+# 3. 评测（86 题：口语映射/法规历史/边界隔离/拒答/老百姓多角色口语46题）
 python3 eval/run_eval.py
 
 # 4. 向量化（排队等 GPU，暂勿运行；后端 api 或 local，key 只走环境变量）
@@ -45,7 +49,7 @@ EMBED_MODEL=BAAI/bge-m3 python3 etl/embed_chunks.py --dry-run # 先看待算清�
 | `etl/embed_chunks.py` | 向量化：API/本地双后端、BGE-M3 1024 维、L2 归一化、批量 32、增量复用 |
 | `retrieval/hybrid_search.py` | BM25（中文 bigram+口语词典扩展）+ 向量点积 RRF 融合（k=60）、元数据预过滤、门槛拒答、编号引用、违规词校验 |
 | `sql/schema.sql` | MySQL：pathogen_taxonomy / knowledge_article_version / knowledge_chunk（embedding_vec BLOB 等） |
-| `eval/eval_set.json` / `eval/run_eval.py` | 40 题评测集与 Recall@5/边界/拒答评测 |
+| `eval/eval_set.json` / `eval/run_eval.py` | 86 题评测集（四类+老百姓多角色口语46题）与 Recall@5/边界/拒答评测 |
 | `data/pathogen_taxonomy.json` | 188 条主数据（184 传染病 + 4 附录 is_classic_infectious=0） |
 | `data/chunks.jsonl` | 315 块（上下文头+元数据+hash） |
 | `data/manifest.json` | 版本、计数、对账、源文件 hash、向量状态 |
