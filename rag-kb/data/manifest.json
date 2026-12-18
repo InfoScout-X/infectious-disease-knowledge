@@ -41,9 +41,13 @@
   "unchanged": 315
  },
  "embedding": {
-  "status": "PENDING",
+  "status": "DONE",
   "model": "BAAI/bge-m3",
   "dim": 1024,
-  "note": "排队等黔遗智承 GPU 跑完后生成；离线在线必须同模型同维度"
+  "rows": 315,
+  "generated": "2026-12-18",
+  "generated_on": "ModelScope GPU 24G (BOSS批准)",
+  "norm": "L2≈1",
+  "note": "离线在线必须同模型同维度，换模型全量重算"
  }
 }
