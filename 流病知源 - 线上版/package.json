@@ -1,0 +1,14 @@
+{
+  "name": "liubing-zhiyuan",
+  "version": "3.0.0",
+  "private": true,
+  "packageManager": "pnpm@12.14.0",
+  "scripts": {
+    "contracts:validate": "pnpm --filter @liubing/contracts validate",
+    "contracts:generate": "pnpm --filter @liubing/contracts generate",
+    "weui:sync": "pnpm --filter client-uniapp sync:weui",
+    "weui:check": "pnpm --filter client-uniapp check:weui && pnpm --filter admin-web check:weui",
+    "typecheck": "pnpm --filter client-uniapp typecheck && pnpm --filter admin-web typecheck",
+    "build": "pnpm --filter client-uniapp build:mp-weixin && pnpm --filter admin-web build"
+  }
+}
