@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-THRESHOLD = 0.35
+import os
+THRESHOLD = float(os.environ.get("S_EV_THRESHOLD", "0.52"))  # 2026-12-18真实query向量296题校准：拒答门看全库最大余弦，逐hit过滤会误杀
 # 口语/民间叫法 -> 文档术语扩展（通用领域词典：老百姓只描述感受和场景、
 # 说不出专业名词时靠它对齐医学词；向量就绪后由语义召回兜底）
 SYNONYMS = {
@@ -137,7 +138,7 @@ class Index:
             for term, qf in q.items():
                 tf = self.docs[i].get(term, 0)
                 if tf:
-                    s += self.idf.get(term, 0) * tf * 2.2 / (
+                    s += qf * self.idf.get(term, 0) * tf * 2.2 / (
                         tf + 1.2 * (0.25 + 0.75 * self.doc_len[i] / self.avg_len))
             if s > 0:
                 scored.append((s, i))
@@ -160,14 +161,23 @@ class Index:
                 rrf[i] = rrf.get(i, 0) + 1 / (60 + rank)
             for rank, (s, i) in enumerate(bm, 1):
                 rrf[i] = rrf.get(i, 0) + 1 / (60 + rank)
-            vec_score = {i: s for s, i in vec}
             ranked = sorted(rrf, key=rrf.get, reverse=True)[:top]
-            results = [(vec_score.get(i, 0.0), i, "vector_cosine+rrf") for i in ranked]
+            # s_ev 对每个候选逐块算真实余弦，不只取向量Top20，避免误杀BM25独有召回
+            results = []
+            for i in ranked:
+                v = self.embeddings.get(self.chunks[i]["chunk_id"])
+                cos = sum(a * b for a, b in zip(query_vec, v)) if v else 0.0
+                results.append((cos, i, "vector_cosine+rrf"))
         else:
             results = [(1 - math.exp(-s / 8), i, "bm25_normalized") for s, i in bm[:top]]
+        # 拒答门：全库最大余弦低于门槛才拒答；不再逐hit过滤（真命中余弦常<0.52）
+        if query_vec is not None and self.embeddings:
+            max_cos = max((s for s, _ in vec), default=0.0)
+            if max_cos < THRESHOLD:
+                results = []
         hits = []
         for s_ev, i, score_type in results:
-            if s_ev < THRESHOLD:
+            if query_vec is None and s_ev < 0.35:  # BM25归一化分门槛与余弦门槛不同
                 continue
             c = self.chunks[i]
             hits.append({"rank": len(hits) + 1, "s_ev": round(s_ev, 4),
