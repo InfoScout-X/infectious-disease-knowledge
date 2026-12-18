@@ -1,0 +1,56 @@
+# 传染病 RAG 知识库（rag-kb）
+
+把仓库内 188 条传染病科普（36 种重点档案 + 148 种简卡 + 4 种附录）做成可检索、可溯源的 RAG 知识库。源稿在 `../infectious-disease-knowledge/`，本文件夹是加工产物：切块数据、ETL、混合检索、MySQL schema、评测集。
+
+## 现状（实测，2026-12-18）
+
+- **切块 315 块**：FEATURED_36 108 块（36 病 × ORIGIN/CLINICAL/EVENTS）+ BRIEF_148 148 块 + APPENDIX_4 4 块 + TIMELINE 47 块 + OVERVIEW 8 块。
+- **对账 188/188**：catalog.csv 188 行与 03/04 标题 100% 对应，对不上 ETL 报错退出；03 每病 7 字段无缺失。
+- **向量：待生成（排队中）**。等黔遗智承 GPU 任务跑完后，用 BGE-M3（1024 维）生成 `data/embeddings.jsonl`；在此之前检索只有 BM25 路。**铁律：离线建库与在线提问必须用完全相同的 Embedding 模型和维度，换模型必须全量重算。**
+- **评测（仅 BM25 路，40 题）**：Recall@5 26/26=100%，口语/法规/边界三类各 10/10；拒答 6/10——BM25 归一分对无关问题（糖尿病、腰椎间盘等）的门槛校准偏松，这是已知短板，向量路 S_ev（余弦）≥0.35 门槛就绪后复测。
+
+## 六条规则怎么落地
+
+1. **结构优先切块，严禁固定字数盲切**：按 Markdown 标题与业务语义切（03 按病+字段、04 按卡、02 按表格行、01 按二级标题，法定 42 种按甲/乙/丙拆）。每块开头注入上下文头，如 ``，单块被召回也知道在说哪种病。
+2. **强元数据**：每块带 `pathogen_code`（稳定英文编码）、`tier`、`epidemic_status`、`statutory_class`、`section_key`、`source_urls`、`content_hash`（sha256）、`qa_enabled`、`is_classic_infectious`（附录 4 种=0）。`epidemic_status` 口径：天花=ERADICATED（全球根除）、SARS=HISTORICAL（2003 年后无持续传播），其余（含中国已消除但全球仍流行的丝虫病）=ACTIVE。
+3. **分流隔离**：`mode=education` 全部可检；`mode=clue`（现症线索匹配）强制过滤 APPENDIX_4 与 ERADICATED，只留现存且 `qa_enabled=1` 的病种块，总览/时间线也不进。绝不把天花、蛇咬伤推荐给发烧患者。
+4. **单一事实源与增量更新**：Git 仓库是上游源稿，ETL 校验后产出带版本号与 content_hash 的数据（落 MySQL 见 `sql/schema.sql`）。重跑 ETL 会对比上一版生成 `data/changed_chunks.json`；向量化只重算新增/变更块，未变块复用旧向量。
+5. **引用可追溯与防幻觉**：召回须过门槛 S_ev≥0.35（向量余弦；无向量时用 BM25 归一分 `1-exp(-bm25/8)` 代替并注明 `score_type`），低于门槛直接拒答走模板。证据块编号 [1][2]…，生成必须带引用；`validate_output()` 正则拦截「确诊为」「每日3次每次2片」等诊断/剂量违规词。
+6. **检索分不污染医学排序**：RAG 只负责精准召回权威科普证据供引用，检索得分只做门槛与证据排序，不混入疾病临床匹配排名。
+
+## 怎么跑
+
+```bash
+# 1. 切块（纯标准库，读源文件生成 data/ 三件套 + 增量清单）
+python3 etl/build_chunks.py
+
+# 2. 检索示例（当前 BM25 路；embeddings.jsonl 就绪后自动走向量+RRF 融合）
+python3 retrieval/hybrid_search.py "拉淘米水样大便"
+python3 retrieval/hybrid_search.py "2026年新增哪两个乙类传染病"
+python3 retrieval/hybrid_search.py "发烧脸上出疹子" --mode clue # 不得出现天花
+
+# 3. 评测（40 题：口语映射/法规历史/边界隔离/拒答）
+python3 eval/run_eval.py
+
+# 4. 向量化（排队等 GPU，暂勿运行；后端 api 或 local，key 只走环境变量）
+EMBED_BACKEND=api EMBED_API_BASE=<OpenAI兼容地址> EMBED_API_KEY=<key> \
+EMBED_MODEL=BAAI/bge-m3 python3 etl/embed_chunks.py --dry-run # 先看待算清单
+```
+
+## 文件清单
+
+| 路径 | 内容 |
+|---|---|
+| `etl/build_chunks.py` | ETL：对账、切块、元数据、hash、增量清单 |
+| `etl/embed_chunks.py` | 向量化：API/本地双后端、BGE-M3 1024 维、L2 归一化、批量 32、增量复用 |
+| `retrieval/hybrid_search.py` | BM25（中文 bigram+口语词典扩展）+ 向量点积 RRF 融合（k=60）、元数据预过滤、门槛拒答、编号引用、违规词校验 |
+| `sql/schema.sql` | MySQL：pathogen_taxonomy / knowledge_article_version / knowledge_chunk（embedding_vec BLOB 等） |
+| `eval/eval_set.json` / `eval/run_eval.py` | 40 题评测集与 Recall@5/边界/拒答评测 |
+| `data/pathogen_taxonomy.json` | 188 条主数据（184 传染病 + 4 附录 is_classic_infectious=0） |
+| `data/chunks.jsonl` | 315 块（上下文头+元数据+hash） |
+| `data/manifest.json` | 版本、计数、对账、源文件 hash、向量状态 |
+| `data/changed_chunks.json` | 与上一版的增量清单 |
+
+## 上线形态（设计，未部署）
+
+315 块全量进进程内混合索引（BM25 + float[315][1024] 向量矩阵约 1.27 MB），元数据预过滤后双路各取 Top20、RRF 融合取 Top4–6、S_ev≥0.35 门槛、编号证据喂合规 Chat LLM、输出正则校验。本文件夹只交付数据与可跑代码，不含服务部署；向量生成排在黔遗智承之后。
