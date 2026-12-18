@@ -19,7 +19,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 import os
-THRESHOLD = float(os.environ.get("S_EV_THRESHOLD", "0.52"))  # 2026-12-18真实query向量296题校准：拒答门看全库最大余弦，逐hit过滤会误杀
+THRESHOLD = float(os.environ.get("S_EV_THRESHOLD", "0.55"))  # 2026-12-18真实query向量296题校准：拒答门看全库最大余弦，逐hit过滤会误杀
+RERANK_GATE = float(os.environ.get("RERANK_GATE", "-2"))  # bge-reranker-v2-m3 logit门，296题校准275/296
+_reranker = None
+def _get_reranker():
+    global _reranker
+    if _reranker is None and os.environ.get("RERANK_MODEL_PATH"):
+        from sentence_transformers import CrossEncoder
+        _reranker = CrossEncoder(os.environ["RERANK_MODEL_PATH"])
+    return _reranker
 # 口语/民间叫法 -> 文档术语扩展（通用领域词典：老百姓只描述感受和场景、
 # 说不出专业名词时靠它对齐医学词；向量就绪后由语义召回兜底）
 SYNONYMS = {
@@ -161,7 +169,17 @@ class Index:
                 rrf[i] = rrf.get(i, 0) + 1 / (60 + rank)
             for rank, (s, i) in enumerate(bm, 1):
                 rrf[i] = rrf.get(i, 0) + 1 / (60 + rank)
-            ranked = sorted(rrf, key=rrf.get, reverse=True)[:top]
+            ranked_all = sorted(rrf, key=rrf.get, reverse=True)[:20]
+            reranker = _get_reranker()
+            if reranker is not None:
+                scores = reranker.predict([(query, self.chunks[i]["text"]) for i in ranked_all])
+                order = sorted(zip(scores, ranked_all), reverse=True)
+                if order and float(order[0][0]) < RERANK_GATE:
+                    ranked = []
+                else:
+                    ranked = [i for _, i in order[:top]]
+            else:
+                ranked = ranked_all[:top]
             # s_ev 对每个候选逐块算真实余弦，不只取向量Top20，避免误杀BM25独有召回
             results = []
             for i in ranked:
