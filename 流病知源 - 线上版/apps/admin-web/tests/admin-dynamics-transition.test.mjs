@@ -226,9 +226,25 @@ test('结构断言：审核面板、二次确认、403/409/400 分支文案、�
   assert.match(template, /:aria-controls="`review-detail-\$\{item\.id\}`"/, 'disclosure aria-controls');
   assert.match(template, /:id="`review-detail-\$\{item\.id\}`"/, 'disclosure target id');
   // Esc 关闭并归还焦点
-  assert.match(template, /@keydown\.esc="closePanel"/, 'panel handles Esc');
+  assert.match(template, /@keydown\.esc="closePanel\(\)"/, 'panel handles Esc');
   assert.match(setup, /event\.key === 'Escape'/, 'global Esc hook');
   assert.match(setup, /lastFocused\.value[\s\S]{0,120}focus\(\)/, 'focus restored to opener');
+});
+
+test('类型安全：模板中 closePanel 均以显式调用绑定，不把 DOM 事件传入 boolean force 参数', () => {
+  const template = view.slice(0, view.indexOf('<script'));
+  // closePanel(force = false) 的第一个参数是 boolean；若直接把函数引用绑定到
+  // 事件处理器，vue-tsc 会把 PointerEvent/KeyboardEvent 当作 force 传入而报
+  // TS2345。所有模板绑定都必须是 `closePanel()` 显式调用，让 Vue 包装成
+  // () => closePanel()，不转发事件。
+  const bindings = [...template.matchAll(/(?:@[\w.]+)="(closePanel[^"]*)"/g)].map((m) => m[1]);
+  assert.ok(bindings.length >= 3, 'all three closePanel template bindings are present');
+  for (const binding of bindings) {
+    assert.equal(binding, 'closePanel()', `binding must call closePanel() without forwarding the event: ${binding}`);
+  }
+  // 程序化的 force=true 成功路径仍然保留。
+  const setup = view.match(/<script setup lang="ts">([\s\S]*?)<\/script>/)[1];
+  assert.match(setup, /closePanel\(true\)/, 'successful transition still force-closes the panel');
 });
 
 // ---- Runtime harness: exercise the actual setup logic offline -------------

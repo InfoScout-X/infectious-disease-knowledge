@@ -107,7 +107,7 @@
     <div
       v-if="reviewItem"
       class="review-panel-backdrop"
-      @click.self="closePanel"
+      @click.self="closePanel()"
     >
       <section
         ref="panelRef"
@@ -115,7 +115,7 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="review-panel-title"
-        @keydown.esc="closePanel"
+        @keydown.esc="closePanel()"
       >
         <div class="weui-cell">
           <div class="weui-cell__bd">
@@ -123,7 +123,7 @@
             <p class="review-panel__context">{{ reviewItem.source.sourceName }} / {{ reviewItem.eventDate ?? '未提供日期' }}</p>
           </div>
           <div class="weui-cell__ft">
-            <button type="button" class="weui-btn weui-btn_mini weui-btn_default" aria-label="关闭审核面板" @click="closePanel">关闭</button>
+            <button type="button" class="weui-btn weui-btn_mini weui-btn_default" aria-label="关闭审核面板" @click="closePanel()">关闭</button>
           </div>
         </div>
 
@@ -467,6 +467,9 @@ function openPanel(id: string, event?: Event): void {
   });
 }
 
+// Template handlers invoke this as `closePanel()` (explicit call) so Vue wraps
+// them in `() => closePanel()` and does not forward the DOM Pointer/Keyboard
+// event into the boolean `force` parameter (vue-tsc type error TS2345).
 function closePanel(force = false): void {
   // Never let Esc/backdrop interrupt an in-flight request; the successful
   // transition path passes force=true after the server confirms the change.
