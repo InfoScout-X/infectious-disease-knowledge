@@ -1,0 +1,16 @@
+{
+  "package": "weui-miniprogram",
+  "version": "1.5.6",
+  "components": [
+    "badge/badge",
+    "cell/cell",
+    "cells/cells",
+    "dialog/dialog",
+    "form/form",
+    "half-screen-dialog/half-screen-dialog",
+    "loading/loading",
+    "searchbar/searchbar",
+    "toptips/toptips"
+  ],
+  "sharedStyle": "weui-wxss/dist/style/weui.wxss"
+}
