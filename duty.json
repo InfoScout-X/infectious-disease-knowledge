@@ -1,0 +1,71 @@
+{
+  "defaultBranch": "main",
+  "maxChangedFiles": 24,
+  "maxChangedLines": 1600,
+  "maxCiRetries": 1,
+  "maxModuleOpenPrs": 1,
+  "maxRepoOpenPrs": 0,
+  "modules": {
+    "admin-web": {
+      "allowedPaths": [
+        "流病知源 - 线上版/apps/admin-web/src/**",
+        "流病知源 - 线上版/apps/admin-web/tests/**"
+      ],
+      "localTestCmd": "node checks/workspace.mjs test",
+      "reviewContext": [
+        "流病知源 - 线上版/apps/admin-web/package.json"
+      ],
+      "specPath": "checks/outline.md",
+      "typecheckCmd": "node checks/workspace.mjs syntax"
+    },
+    "api": {
+      "allowedPaths": [
+        "流病知源 - 线上版/services/api/src/**"
+      ],
+      "localTestCmd": "node checks/workspace.mjs test",
+      "reviewContext": [
+        "流病知源 - 线上版/services/api/pom.xml"
+      ],
+      "specPath": "checks/outline.md",
+      "typecheckCmd": "node checks/workspace.mjs syntax"
+    },
+    "client-uniapp": {
+      "allowedPaths": [
+        "流病知源 - 线上版/apps/client-uniapp/src/**",
+        "流病知源 - 线上版/apps/client-uniapp/tests/**"
+      ],
+      "localTestCmd": "node checks/workspace.mjs test",
+      "reviewContext": [
+        "流病知源 - 线上版/apps/client-uniapp/package.json"
+      ],
+      "specPath": "checks/outline.md",
+      "typecheckCmd": "node checks/workspace.mjs syntax"
+    }
+  },
+  "protectedPaths": [
+    "duty.json",
+    ".github/**",
+    "checks/**",
+    "流病知源 - 线上版/apps/admin-web/src/wxcomponents/**",
+    "流病知源 - 线上版/apps/admin-web/src/manifest.json",
+    "流病知源 - 线上版/apps/client-uniapp/src/wxcomponents/**",
+    "流病知源 - 线上版/apps/client-uniapp/src/manifest.json",
+    "流病知源 - 线上版/apps/client-uniapp/tests/smoke.spec.ts",
+    "流病知源 - 线上版/services/api/src/main/resources/application*",
+    "流病知源 - 线上版/services/api/src/main/resources/db/migration/V1__account_and_audit.sql",
+    "流病知源 - 线上版/services/api/src/main/resources/db/migration/V2__content_and_chunks.sql",
+    "流病知源 - 线上版/services/api/src/main/resources/db/migration/V3__collection.sql",
+    "流病知源 - 线上版/services/api/src/main/resources/db/migration/V4__policy_and_versions.sql",
+    "流病知源 - 线上版/services/api/src/main/resources/db/migration/V5__qa_and_consent.sql",
+    "流病知源 - 线上版/services/api/src/main/resources/db/migration/V6__regions_and_taxonomy_seed.sql",
+    "流病知源 - 线上版/services/api/src/main/resources/db/migration/V7__sources_and_base_templates_seed.sql",
+    "流病知源 - 线上版/services/api/src/test/java/com/liubing/zhiyuan/architecture/ModuleDependencyArchTest.java",
+    "流病知源 - 线上版/services/api/src/test/java/com/liubing/zhiyuan/migration/FlywayMigrationValidationTest.java",
+    "流病知源 - 线上版/services/api/src/test/java/com/liubing/zhiyuan/migration/FlywayMySqlIT.java"
+  ],
+  "requiredChecks": [
+    "workspace",
+    "services"
+  ],
+  "timeoutMinutes": 20
+}

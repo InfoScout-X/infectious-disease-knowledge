@@ -1,0 +1,36 @@
+name: Workspace verification
+on:
+  push:
+    branches-ignore: ['duty/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: node checks/workspace.mjs syntax
+      - run: node checks/workspace.mjs test
+      - run: node checks/workspace.mjs ci
+  services:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: docker info
+      - run: node checks/workspace.mjs services
