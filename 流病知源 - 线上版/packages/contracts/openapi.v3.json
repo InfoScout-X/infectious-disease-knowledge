@@ -1,0 +1,4584 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "流病知源 · 总接口契约",
+    "version": "3.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v3"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/auth/wechat/login": {
+      "post": {
+        "operationId": "wechatLogin",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeChatLoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "已实名老用户或需要绑定手机号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeChatLoginResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数或同意版本校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "wxCode 无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "账号锁定",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "登录限流",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "微信接口不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/wechat/phone-bind": {
+      "post": {
+        "operationId": "wechatPhoneBind",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeChatPhoneBindRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "绑定成功并签发令牌对",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeChatPhoneBindResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/同意/非大陆号",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "票据或 phoneCode 无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "绑定冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "账号锁定",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "微信接口不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "operationId": "refreshToken",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "刷新成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPairResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数非法",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "令牌无效或重放",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "账号锁定",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "security": [
+          {
+            "userJwt": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "已撤销会话"
+          },
+          "401": {
+            "description": "未登录或令牌无效",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/me": {
+      "get": {
+        "operationId": "getCurrentUser",
+        "security": [
+          {
+            "userJwt": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "本人极简资料",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserMeResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/me/profile": {
+      "patch": {
+        "operationId": "patchMyProfile",
+        "security": [
+          {
+            "userJwt": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchProfileRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新后资料",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserMeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未登录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge/diseases": {
+      "get": {
+        "operationId": "listKnowledgeDiseases",
+        "security": [],
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 30
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已发布疾病列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeDiseaseListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数或游标非法",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/knowledge/diseases/{diseaseCode}": {
+      "get": {
+        "operationId": "getKnowledgeDiseaseDetail",
+        "security": [],
+        "parameters": [
+          {
+            "name": "diseaseCode",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "疾病详情与当前已发布版本",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeDiseaseDetailResponse"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "ETag 命中未修改"
+          },
+          "400": {
+            "description": "编码非法",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "不存在或未发布",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dynamics": {
+      "get": {
+        "operationId": "listDynamics",
+        "security": [],
+        "parameters": [
+          {
+            "name": "diseaseCode",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "name": "regionCode",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16
+            }
+          },
+          {
+            "name": "regionScope",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "HIERARCHY",
+                "EXACT"
+              ],
+              "default": "HIERARCHY"
+            }
+          },
+          {
+            "name": "eventLevel",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "UNKNOWN",
+                "INFO",
+                "WATCH",
+                "OUTBREAK",
+                "EMERGENCY"
+              ]
+            }
+          },
+          {
+            "name": "eventType",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "OUTBREAK_ALERT",
+                "CASE_UPDATE",
+                "GUIDANCE",
+                "SURVEILLANCE_REPORT"
+              ]
+            }
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "RECENT",
+                "EFFECTIVE"
+              ],
+              "default": "RECENT"
+            }
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "公开动态列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DynamicListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数/区域/日期/游标非法",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dynamics/{id}": {
+      "get": {
+        "operationId": "getDynamicDetail",
+        "security": [],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidV7"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "公开动态详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DynamicDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "ID 非法",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "不存在或未发布",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/auth/sessions": {
+      "post": {
+        "operationId": "adminLogin",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminLoginRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "后台登录成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminLoginResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数非法",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "凭据错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "423": {
+            "description": "管理员锁定",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "限流",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/dynamics/review-queue": {
+      "get": {
+        "operationId": "listAdminDynamicReviewQueue",
+        "security": [
+          {
+            "adminJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PENDING_REVIEW",
+                "FAILED"
+              ],
+              "default": "PENDING_REVIEW"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "待审动态列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDynamicQueueResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未认证",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/dynamics/{id}/transitions": {
+      "post": {
+        "operationId": "transitionAdminDynamic",
+        "security": [
+          {
+            "adminJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidV7"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminDynamicTransitionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "状态迁移成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminDynamicTransitionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未认证",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "动态不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "状态或版本冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/sources/{sourceId}/runs": {
+      "post": {
+        "operationId": "triggerSourceRun",
+        "security": [
+          {
+            "adminJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "sourceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16,64}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "终态同键重放",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceRunResponse"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "已入队或运行中重放",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceRunResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未认证",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "来源不存在或停用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "来源锁定中",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/knowledge/articles": {
+      "get": {
+        "operationId": "listAdminKnowledgeArticles",
+        "security": [
+          {
+            "adminJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "diseaseCode",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z0-9_-]{1,64}$"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "IN_REVIEW",
+                "PUBLISHED",
+                "SUPERSEDED",
+                "WITHDRAWN"
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "后台文章版本列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminKnowledgeArticleListResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未认证",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createAdminKnowledgeArticle",
+        "security": [
+          {
+            "adminJwt": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminCreateArticleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "创建文章与 v1 草稿",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminCreateArticleResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未认证",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "疾病不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "文章已存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/knowledge/articles/{articleId}/versions": {
+      "post": {
+        "operationId": "createAdminKnowledgeVersion",
+        "security": [
+          {
+            "adminJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "articleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidV7"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "创建草稿版本",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminKnowledgeVersionDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未认证",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "文章不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "已存在未发布草稿",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/knowledge/articles/{articleId}/versions/{version}": {
+      "get": {
+        "operationId": "getAdminKnowledgeVersion",
+        "security": [
+          {
+            "adminJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "articleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidV7"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "版本详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminKnowledgeVersionDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未认证",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "未找到",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateAdminKnowledgeDraft",
+        "security": [
+          {
+            "adminJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "articleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidV7"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminUpdateDraftRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "更新草稿成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminKnowledgeVersionDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未认证",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "未找到",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "状态或锁冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/knowledge/articles/{articleId}/versions/{version}/transitions": {
+      "post": {
+        "operationId": "transitionAdminKnowledgeVersion",
+        "security": [
+          {
+            "adminJwt": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "articleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UuidV7"
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminKnowledgeTransitionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "版本状态迁移成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminKnowledgeTransitionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "发布校验失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "未认证",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "未找到",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "状态或锁冲突",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/qa/consultations": {
+      "post": {
+        "operationId": "createConsultation",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16,64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Create"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功或终态重放",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/View"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "同步完成",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/View"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "已受理或处理中重放",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/View"
+                }
+              }
+            },
+            "headers": {
+              "Retry-After": {
+                "schema": {
+                  "type": "integer",
+                  "const": 1
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "listConsultations",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功或终态重放",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/qa/consultations/{id}": {
+      "get": {
+        "operationId": "getConsultation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功或终态重放",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/View"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteConsultation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "已删除或不可见"
+          },
+          "400": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/qa/consultations/{id}/feedback": {
+      "put": {
+        "operationId": "putFeedback",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Feedback"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功或终态重放",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Feedback"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "错误见方案 §3.3",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "userJwt": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "adminJwt": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "UuidV7": {
+        "type": "string",
+        "format": "uuid",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      },
+      "UtcDateTime": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "[.][0-9]{3}Z$"
+      },
+      "WeChatLoginRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "wxCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "deviceId": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64
+          },
+          "consentVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "wxCode",
+          "deviceId",
+          "consentVersion"
+        ]
+      },
+      "AuthUserSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "nickname": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "phoneMasked": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "id",
+          "nickname",
+          "phoneMasked"
+        ]
+      },
+      "WeChatLoginResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "authState": {
+            "type": "string",
+            "enum": [
+              "AUTHENTICATED",
+              "PHONE_REQUIRED"
+            ]
+          },
+          "bindTicket": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expiresInSeconds": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "accessToken": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "refreshToken": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tokenType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expiresIn": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "user": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AuthUserSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "authState",
+          "bindTicket",
+          "expiresInSeconds",
+          "accessToken",
+          "refreshToken",
+          "tokenType",
+          "expiresIn",
+          "user"
+        ]
+      },
+      "WeChatPhoneBindRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bindTicket": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 64
+          },
+          "phoneCode": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "deviceId": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 64
+          },
+          "consentVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "bindTicket",
+          "phoneCode",
+          "deviceId",
+          "consentVersion"
+        ]
+      },
+      "WeChatPhoneBindResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "authState": {
+            "type": "string",
+            "const": "AUTHENTICATED"
+          },
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "const": "Bearer"
+          },
+          "expiresIn": {
+            "type": "integer"
+          },
+          "user": {
+            "$ref": "#/components/schemas/AuthUserSummary"
+          }
+        },
+        "required": [
+          "authState",
+          "accessToken",
+          "refreshToken",
+          "tokenType",
+          "expiresIn",
+          "user"
+        ]
+      },
+      "RefreshTokenRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "refreshToken": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "refreshToken"
+        ]
+      },
+      "TokenPairResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "const": "Bearer"
+          },
+          "expiresIn": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "accessToken",
+          "refreshToken",
+          "tokenType",
+          "expiresIn"
+        ]
+      },
+      "UserMeResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "nickname": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "phoneMasked": {
+            "type": "string"
+          },
+          "profile": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "regionCode": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "regionName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "regionCode",
+              "regionName",
+              "version"
+            ]
+          },
+          "consentVersion": {
+            "type": "string"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/UtcDateTime"
+          }
+        },
+        "required": [
+          "id",
+          "nickname",
+          "phoneMasked",
+          "profile",
+          "consentVersion",
+          "createdAt"
+        ]
+      },
+      "PatchProfileRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "regionCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 16
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "expectedVersion"
+        ]
+      },
+      "KnowledgeDiseaseItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "diseaseCode": {
+            "type": "string"
+          },
+          "nameZh": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "VIRAL",
+              "BACTERIAL",
+              "PARASITIC",
+              "FUNGAL",
+              "PRION",
+              "OTHER"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "articleVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/UtcDateTime"
+          }
+        },
+        "required": [
+          "diseaseCode",
+          "nameZh",
+          "nameEn",
+          "category",
+          "summary",
+          "articleVersion",
+          "updatedAt"
+        ]
+      },
+      "KnowledgeDiseaseListResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KnowledgeDiseaseItem"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ]
+      },
+      "ArticleCitation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          }
+        },
+        "required": [
+          "title",
+          "publisher",
+          "url"
+        ]
+      },
+      "ArticleSection": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "ORIGIN",
+              "HISTORY",
+              "SYMPTOMS",
+              "PREVENTION",
+              "TRANSMISSION",
+              "CARE"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "contentMd": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleCitation"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "contentMd",
+          "order",
+          "citations"
+        ]
+      },
+      "TimelineEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "month": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "day": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "datePrecision": {
+            "type": "string",
+            "enum": [
+              "YEAR",
+              "MONTH",
+              "DAY",
+              "APPROX"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "significance": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleCitation"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "year",
+          "month",
+          "day",
+          "datePrecision",
+          "title",
+          "description",
+          "significance",
+          "citations"
+        ]
+      },
+      "ArticleContent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleSection"
+            }
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineEvent"
+            }
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "sections",
+          "timeline"
+        ]
+      },
+      "KnowledgeDiseaseDetailResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "disease": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "diseaseCode": {
+                "type": "string"
+              },
+              "nameZh": {
+                "type": "string"
+              },
+              "nameEn": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "VIRAL",
+                  "BACTERIAL",
+                  "PARASITIC",
+                  "FUNGAL",
+                  "PRION",
+                  "OTHER"
+                ]
+              }
+            },
+            "required": [
+              "diseaseCode",
+              "nameZh",
+              "nameEn",
+              "category"
+            ]
+          },
+          "article": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "articleId": {
+                "$ref": "#/components/schemas/UuidV7"
+              },
+              "version": {
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "content": {
+                "$ref": "#/components/schemas/ArticleContent"
+              },
+              "publishedAt": {
+                "$ref": "#/components/schemas/UtcDateTime"
+              },
+              "updatedAt": {
+                "$ref": "#/components/schemas/UtcDateTime"
+              }
+            },
+            "required": [
+              "articleId",
+              "version",
+              "title",
+              "summary",
+              "content",
+              "publishedAt",
+              "updatedAt"
+            ]
+          }
+        },
+        "required": [
+          "disease",
+          "article"
+        ]
+      },
+      "DynamicSummaryItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "translationStatus": {
+            "type": "string",
+            "enum": [
+              "NEEDS_TRANSLATION",
+              "NATIVE_ZH",
+              "AI_DRAFT",
+              "REVIEWED"
+            ]
+          },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "OUTBREAK_ALERT",
+              "CASE_UPDATE",
+              "GUIDANCE",
+              "SURVEILLANCE_REPORT"
+            ]
+          },
+          "eventLevel": {
+            "type": "string",
+            "enum": [
+              "UNKNOWN",
+              "INFO",
+              "WATCH",
+              "OUTBREAK",
+              "EMERGENCY"
+            ]
+          },
+          "disease": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "diseaseCode": {
+                    "type": "string"
+                  },
+                  "nameZh": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "diseaseCode",
+                  "nameZh"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "regionCode": {
+                  "type": "string"
+                },
+                "nameZh": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "regionCode",
+                "nameZh"
+              ]
+            }
+          },
+          "geoRelevance": {
+            "type": "string",
+            "enum": [
+              "LOCAL_EXACT",
+              "PROVINCE",
+              "NATIONAL",
+              "SUBREGION",
+              "GLOBAL"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sourceCode": {
+                "type": "string"
+              },
+              "sourceName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sourceCode",
+              "sourceName"
+            ]
+          },
+          "originPublisher": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "canonicalUrl": {
+            "type": "string"
+          },
+          "applicability": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "eventDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "periodStart": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "periodEnd": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effectiveFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effectiveUntil": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourcePublishedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UtcDateTime"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourcePublishedDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sortAt": {
+            "$ref": "#/components/schemas/UtcDateTime"
+          },
+          "publishedAt": {
+            "$ref": "#/components/schemas/UtcDateTime"
+          },
+          "lastVerifiedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UtcDateTime"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "translationStatus",
+          "eventType",
+          "eventLevel",
+          "disease",
+          "regions",
+          "geoRelevance",
+          "source",
+          "originPublisher",
+          "canonicalUrl",
+          "applicability",
+          "eventDate",
+          "periodStart",
+          "periodEnd",
+          "effectiveFrom",
+          "effectiveUntil",
+          "sourcePublishedAt",
+          "sourcePublishedDate",
+          "sortAt",
+          "publishedAt",
+          "lastVerifiedAt"
+        ]
+      },
+      "DynamicListResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DynamicSummaryItem"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ]
+      },
+      "DynamicDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/DynamicSummaryItem"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "excerpt": {
+                "type": "string"
+              },
+              "lang": {
+                "type": "string"
+              },
+              "sourceTimezone": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "relations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "UPDATE",
+                        "CORRECTION",
+                        "REPRINT"
+                      ]
+                    },
+                    "id": {
+                      "$ref": "#/components/schemas/UuidV7"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "canonicalUrl": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "id",
+                    "title",
+                    "canonicalUrl"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "excerpt",
+              "lang",
+              "sourceTimezone",
+              "relations"
+            ]
+          }
+        ]
+      },
+      "AdminLoginRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "username",
+          "password"
+        ]
+      },
+      "AdminLoginResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "adminAccessToken": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string",
+            "const": "Bearer"
+          },
+          "expiresIn": {
+            "type": "integer"
+          },
+          "admin": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "$ref": "#/components/schemas/UuidV7"
+              },
+              "username": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "ADMIN",
+                  "EDITOR",
+                  "REVIEWER"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "username",
+              "role"
+            ]
+          }
+        },
+        "required": [
+          "adminAccessToken",
+          "tokenType",
+          "expiresIn",
+          "admin"
+        ]
+      },
+      "AdminDynamicQueueItem": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "titleZhDraft": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "summaryZhDraft": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "translationStatus": {
+            "type": "string",
+            "enum": [
+              "NEEDS_TRANSLATION",
+              "NATIVE_ZH",
+              "AI_DRAFT",
+              "REVIEWED"
+            ]
+          },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "OUTBREAK_ALERT",
+              "CASE_UPDATE",
+              "GUIDANCE",
+              "SURVEILLANCE_REPORT"
+            ]
+          },
+          "eventDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lang": {
+            "type": "string"
+          },
+          "canonicalUrl": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "sourceCode": {
+                "type": "string"
+              },
+              "sourceName": {
+                "type": "string"
+              },
+              "trustLevel": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "sourceCode",
+              "sourceName",
+              "trustLevel"
+            ]
+          },
+          "disease": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "diseaseCode": {
+                    "type": "string"
+                  },
+                  "nameZh": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "diseaseCode",
+                  "nameZh"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "regionCode": {
+                  "type": "string"
+                },
+                "nameZh": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "regionCode",
+                "nameZh"
+              ]
+            }
+          },
+          "classificationConfidence": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "eventLevel": {
+            "type": "string",
+            "enum": [
+              "UNKNOWN",
+              "INFO",
+              "WATCH",
+              "OUTBREAK",
+              "EMERGENCY"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "FETCHED",
+              "PARSED",
+              "PENDING_REVIEW",
+              "PUBLISHED",
+              "REJECTED",
+              "ARCHIVED",
+              "FAILED"
+            ]
+          },
+          "failedStage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "errorCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "integer"
+          },
+          "fetchedAt": {
+            "$ref": "#/components/schemas/UtcDateTime"
+          },
+          "createdAt": {
+            "$ref": "#/components/schemas/UtcDateTime"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "summary",
+          "titleZhDraft",
+          "summaryZhDraft",
+          "translationStatus",
+          "eventType",
+          "eventDate",
+          "lang",
+          "canonicalUrl",
+          "source",
+          "disease",
+          "regions",
+          "classificationConfidence",
+          "eventLevel",
+          "status",
+          "failedStage",
+          "errorCode",
+          "version",
+          "fetchedAt",
+          "createdAt"
+        ]
+      },
+      "AdminDynamicQueueResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminDynamicQueueItem"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ]
+      },
+      "AdminDynamicTransitionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "PUBLISH",
+              "REJECT",
+              "ARCHIVE"
+            ]
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "acceptDraft": {
+            "type": "boolean"
+          },
+          "overrides": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "maxLength": 300
+                  },
+                  "summary": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "diseaseCode": {
+                    "type": "string"
+                  },
+                  "regionCodes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "maxItems": 10
+                  },
+                  "eventLevel": {
+                    "type": "string",
+                    "enum": [
+                      "UNKNOWN",
+                      "INFO",
+                      "WATCH",
+                      "OUTBREAK",
+                      "EMERGENCY"
+                    ]
+                  },
+                  "eventType": {
+                    "type": "string",
+                    "enum": [
+                      "OUTBREAK_ALERT",
+                      "CASE_UPDATE",
+                      "GUIDANCE",
+                      "SURVEILLANCE_REPORT"
+                    ]
+                  },
+                  "eventDate": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "periodStart": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "periodEnd": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "effectiveFrom": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "effectiveUntil": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "originPublisher": {
+                    "type": "string"
+                  },
+                  "applicability": {
+                    "type": "string"
+                  },
+                  "relatedItemId": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/UuidV7"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "relationType": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "UPDATE",
+                      "CORRECTION",
+                      "REPRINT",
+                      null
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "expectedVersion",
+          "reason",
+          "acceptDraft",
+          "overrides"
+        ]
+      },
+      "AdminDynamicTransitionResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PUBLISHED",
+              "REJECTED",
+              "ARCHIVED"
+            ]
+          },
+          "translationStatus": {
+            "type": "string",
+            "enum": [
+              "NEEDS_TRANSLATION",
+              "NATIVE_ZH",
+              "AI_DRAFT",
+              "REVIEWED"
+            ]
+          },
+          "version": {
+            "type": "integer"
+          },
+          "diseaseCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "regionCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "eventType": {
+            "type": "string"
+          },
+          "eventLevel": {
+            "type": "string"
+          },
+          "publishedAt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/UtcDateTime"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reviewedBy": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "reviewedAt": {
+            "$ref": "#/components/schemas/UtcDateTime"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "translationStatus",
+          "version",
+          "diseaseCode",
+          "regionCodes",
+          "eventType",
+          "eventLevel",
+          "publishedAt",
+          "reviewedBy",
+          "reviewedAt"
+        ]
+      },
+      "SourceRunResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "sourceCode": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "RUNNING",
+              "SUCCESS",
+              "PARTIAL_FAILED",
+              "FAILED"
+            ]
+          }
+        },
+        "required": [
+          "runId",
+          "sourceCode",
+          "status"
+        ]
+      },
+      "AdminCreateArticleRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "diseaseCode": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_-]{1,64}$"
+          }
+        },
+        "required": [
+          "diseaseCode"
+        ]
+      },
+      "AdminCreateArticleResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "articleId": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "diseaseCode": {
+            "type": "string"
+          },
+          "draftVersion": {
+            "type": "integer"
+          },
+          "nextVersion": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "articleId",
+          "diseaseCode",
+          "draftVersion",
+          "nextVersion"
+        ]
+      },
+      "AdminKnowledgeArticleSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "articleId": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "diseaseCode": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "IN_REVIEW",
+              "PUBLISHED",
+              "SUPERSEDED",
+              "WITHDRAWN"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "lockVersion": {
+            "type": "integer"
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/UtcDateTime"
+          }
+        },
+        "required": [
+          "id",
+          "articleId",
+          "diseaseCode",
+          "version",
+          "state",
+          "title",
+          "lockVersion",
+          "updatedAt"
+        ]
+      },
+      "AdminKnowledgeArticleListResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminKnowledgeArticleSummary"
+            }
+          },
+          "nextCursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ]
+      },
+      "AdminKnowledgeVersionDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "articleId": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "IN_REVIEW",
+              "PUBLISHED",
+              "SUPERSEDED",
+              "WITHDRAWN"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "content": {
+            "$ref": "#/components/schemas/ArticleContent"
+          },
+          "changeNote": {
+            "type": "string"
+          },
+          "lockVersion": {
+            "type": "integer"
+          },
+          "publishedVersion": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/UtcDateTime"
+          }
+        },
+        "required": [
+          "articleId",
+          "version",
+          "state",
+          "title",
+          "summary",
+          "content",
+          "changeNote",
+          "lockVersion",
+          "publishedVersion",
+          "updatedAt"
+        ]
+      },
+      "AdminUpdateDraftRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "content": {
+            "$ref": "#/components/schemas/ArticleContent"
+          },
+          "changeNote": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "lockVersion": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "title",
+          "summary",
+          "content",
+          "changeNote",
+          "lockVersion"
+        ]
+      },
+      "AdminKnowledgeTransitionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "SUBMIT_REVIEW",
+              "REQUEST_CHANGES",
+              "PUBLISH",
+              "WITHDRAW"
+            ]
+          },
+          "lockVersion": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "action",
+          "lockVersion"
+        ]
+      },
+      "AdminKnowledgeTransitionResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "articleId": {
+            "$ref": "#/components/schemas/UuidV7"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DRAFT",
+              "IN_REVIEW",
+              "PUBLISHED",
+              "SUPERSEDED",
+              "WITHDRAWN"
+            ]
+          },
+          "articlePublishedVersion": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "draftVersion": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "indexEpoch": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "articleId",
+          "version",
+          "state",
+          "articlePublishedVersion",
+          "draftVersion",
+          "indexEpoch"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_-]{1,64}$"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                }
+              },
+              "required": [
+                "field",
+                "reason"
+              ]
+            },
+            "maxItems": 20
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "details",
+          "requestId",
+          "retryable"
+        ]
+      },
+      "Fact": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "SYMPTOM",
+              "EXPOSURE",
+              "ONSET",
+              "DURATION",
+              "TRAVEL_PLACE",
+              "TRAVEL_DATE",
+              "CHANGE",
+              "MEASUREMENT",
+              "AGE_GROUP",
+              "NOTE"
+            ]
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PRESENT",
+              "ABSENT",
+              "UNCERTAIN",
+              "UNKNOWN"
+            ]
+          },
+          "temporal": {
+            "type": "string",
+            "enum": [
+              "CURRENT",
+              "PAST",
+              "UNKNOWN"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "kind",
+          "code",
+          "state",
+          "temporal",
+          "text"
+        ]
+      },
+      "Suggestion": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "fact": {
+            "$ref": "#/components/schemas/Fact"
+          },
+          "span": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "SELF",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "required": [
+          "fact",
+          "span",
+          "subject"
+        ]
+      },
+      "Consent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "healthVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "accepted": {
+            "type": "boolean",
+            "const": true
+          },
+          "historyVersion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 32
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "onBehalf": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "healthVersion",
+          "accepted",
+          "historyVersion",
+          "onBehalf"
+        ]
+      },
+      "Create": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 500
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "SELF",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "parentConsultationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            },
+            "maxItems": 40
+          },
+          "consent": {
+            "$ref": "#/components/schemas/Consent"
+          }
+        },
+        "required": [
+          "question",
+          "subject",
+          "parentConsultationId",
+          "facts",
+          "consent"
+        ]
+      },
+      "Safety": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "GUIDANCE",
+              "VALIDATED"
+            ]
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "NOT_ASSESSED",
+              "UNDETERMINED",
+              "PROMPT_CARE",
+              "EMERGENCY"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "ruleVersion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mode",
+          "level",
+          "message",
+          "ruleVersion"
+        ]
+      },
+      "Coverage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "present": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "absent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "uncertain": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "percent": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "present",
+          "absent",
+          "uncertain",
+          "unknown",
+          "total",
+          "percent"
+        ]
+      },
+      "Card": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "diseaseCode": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_-]{1,64}$"
+          },
+          "nameZh": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "articleVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "matchedLabels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "maxItems": 40
+          },
+          "coreCoverage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Coverage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "diseaseCode",
+          "nameZh",
+          "articleVersion",
+          "summary",
+          "matchedLabels",
+          "coreCoverage"
+        ]
+      },
+      "Citation": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "articleId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "chunkId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "excerpt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 600
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          }
+        },
+        "required": [
+          "index",
+          "articleId",
+          "version",
+          "chunkId",
+          "title",
+          "excerpt",
+          "url"
+        ]
+      },
+      "Knowledge": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "GROUNDED",
+              "EXTRACT",
+              "NO_EVIDENCE",
+              "OUT_OF_SCOPE",
+              "UNAVAILABLE",
+              "WITHDRAWN",
+              "SKIPPED"
+            ]
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "maxItems": 6
+          },
+          "aiGenerated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "text",
+          "citations",
+          "aiGenerated"
+        ]
+      },
+      "Match": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "NEEDS_FACTS",
+              "NO_MATCH",
+              "READY",
+              "UNAVAILABLE",
+              "SKIPPED"
+            ]
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Card"
+            },
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "status",
+          "cards"
+        ]
+      },
+      "Brief": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "EMPTY",
+              "READY",
+              "UNAVAILABLE",
+              "SKIPPED"
+            ]
+          },
+          "copyText": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 6000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "status",
+          "copyText"
+        ]
+      },
+      "FollowUp": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "SYMPTOM",
+              "EXPOSURE",
+              "ONSET",
+              "DURATION",
+              "TRAVEL_PLACE",
+              "TRAVEL_DATE",
+              "CHANGE",
+              "MEASUREMENT",
+              "AGE_GROUP",
+              "NOTE"
+            ]
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Z0-9_-]{1,64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "kind",
+          "code",
+          "prompt"
+        ]
+      },
+      "View": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "parentConsultationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PROCESSING",
+              "COMPLETED",
+              "PARTIAL",
+              "FAILED"
+            ]
+          },
+          "question": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 500
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "SELF",
+              "OTHER",
+              "UNKNOWN"
+            ]
+          },
+          "facts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            },
+            "maxItems": 40
+          },
+          "suggestions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Suggestion"
+            },
+            "maxItems": 20
+          },
+          "followUps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FollowUp"
+            },
+            "maxItems": 3
+          },
+          "safety": {
+            "$ref": "#/components/schemas/Safety"
+          },
+          "match": {
+            "$ref": "#/components/schemas/Match"
+          },
+          "knowledge": {
+            "$ref": "#/components/schemas/Knowledge"
+          },
+          "visitBrief": {
+            "$ref": "#/components/schemas/Brief"
+          },
+          "notice": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "feedback": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Feedback"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "[.][0-9]{3}Z$"
+          },
+          "completedAt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "[.][0-9]{3}Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "[.][0-9]{3}Z$"
+          }
+        },
+        "required": [
+          "id",
+          "parentConsultationId",
+          "status",
+          "question",
+          "subject",
+          "facts",
+          "suggestions",
+          "followUps",
+          "safety",
+          "match",
+          "knowledge",
+          "visitBrief",
+          "notice",
+          "feedback",
+          "createdAt",
+          "completedAt",
+          "expiresAt"
+        ]
+      },
+      "History": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "PROCESSING",
+                    "COMPLETED",
+                    "PARTIAL",
+                    "FAILED"
+                  ]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "[.][0-9]{3}Z$"
+                },
+                "expiresAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "[.][0-9]{3}Z$"
+                }
+              },
+              "required": [
+                "id",
+                "status",
+                "createdAt",
+                "expiresAt"
+              ]
+            },
+            "maxItems": 50
+          },
+          "nextCursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1024
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ]
+      },
+      "Feedback": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "rating": {
+            "type": "string",
+            "enum": [
+              "HELPFUL",
+              "NOT_HELPFUL",
+              "UNSAFE"
+            ]
+          },
+          "reasonCode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "INACCURATE",
+                  "NOT_RELEVANT",
+                  "OUTDATED",
+                  "OTHER"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "rating",
+          "reasonCode",
+          "comment"
+        ]
+      }
+    }
+  }
+}

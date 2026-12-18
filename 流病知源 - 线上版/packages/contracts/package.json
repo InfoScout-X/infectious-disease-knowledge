@@ -1,0 +1,16 @@
+{
+  "name": "@liubing/contracts",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "scripts": {
+    "validate": "node scripts/merge-and-validate.mjs",
+    "generate": "node scripts/merge-and-validate.mjs && openapi-typescript openapi.v3.json -o src/generated/api.d.ts"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "typescript": "^5.7.3"
+  }
+}
