@@ -1,12 +1,24 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import type { RouteRecordRaw } from 'vue-router';
 import AdminHomeView from '../views/AdminHomeView.vue';
+import AdminLoginView from '../views/AdminLoginView.vue';
+import DynamicsReviewView from '../views/DynamicsReviewView.vue';
 
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
     name: 'admin-home',
     component: AdminHomeView,
+  },
+  {
+    path: '/dynamics/review',
+    name: 'admin-dynamics-review',
+    component: DynamicsReviewView,
+  },
+  {
+    path: '/login',
+    name: 'admin-login',
+    component: AdminLoginView,
   },
   {
     path: '/:pathMatch(.*)*',
