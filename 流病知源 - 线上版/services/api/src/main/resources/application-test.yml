@@ -1,0 +1,12 @@
+spring:
+  flyway:
+    enabled: false
+
+app:
+  safety:
+    mode: GUIDANCE
+  match:
+    cards-enabled: true
+    coverage-enabled: true
+  knowledge:
+    retrieval-mode: BASELINE
