@@ -1,0 +1,67 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "流病知源",
+        "usingComponents": {
+          "mp-cells": "/wxcomponents/weui-miniprogram/cells/cells",
+          "mp-cell": "/wxcomponents/weui-miniprogram/cell/cell",
+          "mp-dialog": "/wxcomponents/weui-miniprogram/dialog/dialog"
+        }
+      }
+    },
+    {
+      "path": "pages/knowledge/index",
+      "style": {
+        "navigationBarTitleText": "传染病科普",
+        "usingComponents": {
+          "mp-searchbar": "/wxcomponents/weui-miniprogram/searchbar/searchbar",
+          "mp-cells": "/wxcomponents/weui-miniprogram/cells/cells",
+          "mp-cell": "/wxcomponents/weui-miniprogram/cell/cell"
+        }
+      }
+    },
+    {
+      "path": "pages/dynamics/index",
+      "style": {
+        "navigationBarTitleText": "官方疫情动态",
+        "usingComponents": {
+          "mp-cells": "/wxcomponents/weui-miniprogram/cells/cells",
+          "mp-cell": "/wxcomponents/weui-miniprogram/cell/cell"
+        }
+      }
+    },
+    {
+      "path": "pages/qa/index",
+      "style": {
+        "navigationBarTitleText": "信息整理与问答",
+        "usingComponents": {
+          "mp-form": "/wxcomponents/weui-miniprogram/form/form",
+          "mp-cells": "/wxcomponents/weui-miniprogram/cells/cells",
+          "mp-cell": "/wxcomponents/weui-miniprogram/cell/cell",
+          "mp-half-screen-dialog": "/wxcomponents/weui-miniprogram/half-screen-dialog/half-screen-dialog",
+          "mp-dialog": "/wxcomponents/weui-miniprogram/dialog/dialog"
+        }
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "我的与授权",
+        "usingComponents": {
+          "mp-cells": "/wxcomponents/weui-miniprogram/cells/cells",
+          "mp-cell": "/wxcomponents/weui-miniprogram/cell/cell",
+          "mp-form": "/wxcomponents/weui-miniprogram/form/form",
+          "mp-dialog": "/wxcomponents/weui-miniprogram/dialog/dialog"
+        }
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "流病知源",
+    "navigationBarBackgroundColor": "#F7F7F7",
+    "backgroundColor": "#F7F7F7"
+  }
+}
