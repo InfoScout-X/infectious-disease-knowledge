@@ -57,11 +57,18 @@ test('apiClient.ts only imports contract types and never logs credentials', () =
   const [, clause, specifier] = importStatements[0];
   assert.equal(specifier, '@liubing/contracts');
   assert.match(clause, /^type\s*\{/);
+  // The only real export used from the package is `components`; the admin types
+  // are derived locally from components['schemas'], never fabricated as
+  // top-level package exports via module augmentation.
   assert.deepEqual(
-    [...clause.matchAll(/\b(AdminLoginRequest|AdminLoginResponse|AdminDynamicQueueResponse|AdminDynamicTransitionRequest|AdminDynamicTransitionResponse|Error)\b/g)].map((m) => m[1]),
-    ['AdminLoginRequest', 'AdminLoginResponse', 'AdminDynamicQueueResponse', 'AdminDynamicTransitionRequest', 'AdminDynamicTransitionResponse', 'Error'],
+    [...clause.matchAll(/\bcomponents\b/g)].map((m) => m[0]),
+    ['components'],
   );
-  assert.match(source, /export type \{[\s\S]*?\} from ['"]@liubing\/contracts['"]/);
+  assert.doesNotMatch(source, /declare\s+module\s+['"]@liubing\/contracts['"]/);
+  assert.match(source, /export type \{[\s\S]*?\};/);
+  for (const name of ['AdminLoginRequest', 'AdminLoginResponse', 'AdminDynamicQueueResponse', 'AdminDynamicTransitionRequest', 'AdminDynamicTransitionResponse', 'Error']) {
+    assert.match(source, new RegExp(`\\b${name}\\b`));
+  }
   assert.doesNotMatch(runtimeSource, /^\s*import\s/m, 'runtime code has no runtime imports');
   assert.doesNotMatch(commentsStripped, /\bconsole\.(log|info|debug|warn|error)\b|\b(logger|debugger)\b/);
   assert.doesNotMatch(commentsStripped, /password\s*[:=]\s*['"][^'"]+['"]/, 'no credential literals');
@@ -148,6 +155,12 @@ test('pure helpers normalize inputs and build safe paths', () => {
   assert.deepEqual(api.authHeader('token'), { Authorization: 'Bearer token' });
   // isTokenValid is pure: validity depends only on its arguments, never on storage.
   assert.equal(api.isTokenValid('', now + 60000, now), false);
+  assert.equal(api.isTokenValid('  ', now + 60000, now), false);
+  assert.equal(api.isTokenValid('nonblank', now + 60000, now), true);
+  // A nonblank token with no explicit future expiry must never be accepted,
+  // even when a future expiry exists in storage (the helper is storage-free).
+  assert.equal(api.isTokenValid('nonblank', null, now), false);
+  assert.equal(api.isTokenValid('nonblank', undefined, now), false);
   assert.equal(api.isTokenValid('token', now + 60000, now), true);
   assert.equal(api.isTokenValid('token', now - 1, now), false);
   assert.equal(api.isTokenValid('token', 'not-a-number', now), false);

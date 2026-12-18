@@ -1,11 +1,15 @@
-import type {
-  AdminLoginRequest,
-  AdminLoginResponse,
-  AdminDynamicQueueResponse,
-  AdminDynamicTransitionRequest,
-  AdminDynamicTransitionResponse,
-  Error as ApiErrorEnvelope,
-} from '@liubing/contracts';
+import type { components } from '@liubing/contracts';
+
+// The contracts package exposes schemas through `components['schemas']`, not as
+// top-level named exports. Derive the admin aliases from that real export so
+// every type here stays tied to the generated OpenAPI contract (no fabricated
+// module exports and no runtime dependency).
+type AdminLoginRequest = components['schemas']['AdminLoginRequest'];
+type AdminLoginResponse = components['schemas']['AdminLoginResponse'];
+type AdminDynamicQueueResponse = components['schemas']['AdminDynamicQueueResponse'];
+type AdminDynamicTransitionRequest = components['schemas']['AdminDynamicTransitionRequest'];
+type AdminDynamicTransitionResponse = components['schemas']['AdminDynamicTransitionResponse'];
+type ApiErrorEnvelope = components['schemas']['Error'];
 
 /**
  * Typed failure for every non-2xx admin API response.
@@ -238,7 +242,9 @@ export function transitionPath(id: string): string {
   return `/admin/dynamics/${encodeURIComponent(id)}/transitions`;
 }
 
-// Re-exported contract types keep the dependency type-only for consumers.
+// Re-export the locally derived aliases so downstream steps can reuse the
+// contract types without reaching into `components` themselves. The import
+// above is type-only, so this produces no runtime dependency.
 export type {
   AdminLoginRequest,
   AdminLoginResponse,
@@ -246,4 +252,4 @@ export type {
   AdminDynamicTransitionRequest,
   AdminDynamicTransitionResponse,
   ApiErrorEnvelope as Error,
-} from '@liubing/contracts';
+};
