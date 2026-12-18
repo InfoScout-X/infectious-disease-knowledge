@@ -1,0 +1,384 @@
+[
+ {
+  "id": "H01",
+  "category": "holdout_persona",
+  "persona": "宝妈",
+  "query": "娃三岁，这两天嘴巴里面长了好几个小泡，手心脚心也有红点，不爱吃饭",
+  "mode": "clue",
+  "expected_codes": [
+   "HAND_FOOT_AND_MOUTH"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H02",
+  "category": "holdout_persona",
+  "persona": "农村老人",
+  "query": "老伴咳嗽带血丝好几个月了，人瘦了一圈，夜里出汗把被子都湿了",
+  "mode": "clue",
+  "expected_codes": [
+   "TUBERCULOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H03",
+  "category": "holdout_persona",
+  "persona": "农民",
+  "query": "下田回来小腿肚子疼得厉害，眼睛也发黄，尿颜色像浓茶",
+  "mode": "clue",
+  "expected_codes": [
+   "LEPTOSPIROSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H04",
+  "category": "holdout_persona",
+  "persona": "养殖户",
+  "query": "家里养的猪死了几头，我处理的时候手上有个小伤口，现在发烧打寒战",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H05",
+  "category": "holdout_persona",
+  "persona": "白领",
+  "query": "出差回来发烧头痛，身上起红疹，关节疼得走路都费劲，刚从东南亚回来",
+  "mode": "clue",
+  "expected_codes": [
+   "DENGUE"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H06",
+  "category": "holdout_persona",
+  "persona": "大学生",
+  "query": "宿舍里好几个人上吐下泻，昨晚一起吃的凉拌菜，我拉了七八次水",
+  "mode": "clue",
+  "expected_codes": [
+   "NOROVIRUS_GASTROENTERITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H07",
+  "category": "holdout_persona",
+  "persona": "司机",
+  "query": "跑长途在服务区吃了生腌海鲜，回来肚子绞痛拉水便，人都虚脱了",
+  "mode": "clue",
+  "expected_codes": [
+   "CHOLERA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H08",
+  "category": "holdout_persona",
+  "persona": "建筑工人",
+  "query": "工地上被生锈的钉子扎了脚，没当回事，现在嘴巴张不开，脖子发硬",
+  "mode": "clue",
+  "expected_codes": [
+   "TETANUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H09",
+  "category": "holdout_persona",
+  "persona": "外卖骑手",
+  "query": "送餐被流浪狗咬了小腿一个小口子，出了点血，要不要紧",
+  "mode": "clue",
+  "expected_codes": [
+   "RABIES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H10",
+  "category": "holdout_persona",
+  "persona": "宝妈",
+  "query": "宝宝出生还没满月，家里老人有咳嗽的，孩子发烧不吃奶",
+  "mode": "clue",
+  "expected_codes": [
+   "PERTUSSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H11",
+  "category": "holdout_persona",
+  "persona": "农村老人",
+  "query": "脖子两边肿起来了，耳朵下面鼓个包，张嘴吃东西疼",
+  "mode": "clue",
+  "expected_codes": [
+   "MUMPS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H12",
+  "category": "holdout_persona",
+  "persona": "农民",
+  "query": "放羊回来身上起了个黑疙瘩，中间凹下去不疼，就是发烧没力气",
+  "mode": "clue",
+  "expected_codes": [
+   "ANTHRAX"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H13",
+  "category": "holdout_persona",
+  "persona": "白领",
+  "query": "体检说肝功能不好，以前跟人共用过剃须刀，怕是染上了什么",
+  "mode": "clue",
+  "expected_codes": [
+   "HEPATITIS_C"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H14",
+  "category": "holdout_persona",
+  "persona": "大学生",
+  "query": "熬夜复习后嘴角起了一串小水泡，火辣辣地疼，每年都要犯几次",
+  "mode": "clue",
+  "expected_codes": [
+   "GENITAL_HERPES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H15",
+  "category": "holdout_persona",
+  "persona": "中学生",
+  "query": "全班好几个同学眼睛红红的流眼泪，我也开始了，痒得不行",
+  "mode": "clue",
+  "expected_codes": [
+   "ACUTE_HAEMORRHAGIC_CONJUNCTIVITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H16",
+  "category": "holdout_persona",
+  "persona": "养殖户",
+  "query": "挤牛奶的时候手上长了个疙瘩，慢慢变大中间发黑",
+  "mode": "clue",
+  "expected_codes": [
+   "BRUCELLOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H17",
+  "category": "holdout_persona",
+  "persona": "司机",
+  "query": "在南方跑车被蚊子咬惨了，回来隔天发冷发热出大汗，反反复复",
+  "mode": "clue",
+  "expected_codes": [
+   "MALARIA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H18",
+  "category": "holdout_persona",
+  "persona": "宝妈",
+  "query": "孩子发烧三天退了，身上出了一片红疹子，精神还行",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H19",
+  "category": "holdout_persona",
+  "persona": "农村老人",
+  "query": "脚趾缝烂了痒得很，夏天更严重，抓破了还流水",
+  "mode": "clue",
+  "expected_codes": [
+   "DERMATOPHYTOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H20",
+  "category": "holdout_persona",
+  "persona": "白领",
+  "query": "去海边玩回来脚被贝壳划伤，小腿红肿发烫，疼得厉害",
+  "mode": "clue",
+  "expected_codes": [
+   "VIBRIO_VULNIFICUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H21",
+  "category": "holdout_persona",
+  "persona": "农民",
+  "query": "收麦子时被老鼠咬了一口，伤口不大，现在发烧头痛",
+  "mode": "clue",
+  "expected_codes": [
+   "HEMORRHAGIC_FEVER_WITH_RENAL_SYNDROME"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H22",
+  "category": "holdout_persona",
+  "persona": "大学生",
+  "query": "打完耳洞后耳朵红肿流脓，耳垂肿得发亮",
+  "mode": "clue",
+  "expected_codes": [
+   "STAPHYLOCOCCUS_AUREUS_INFECTION_AND_MRSA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H23",
+  "category": "holdout_persona",
+  "persona": "建筑工人",
+  "query": "宿舍潮湿，我大腿根内侧起了红圈圈，边缘一圈小泡痒得很",
+  "mode": "clue",
+  "expected_codes": [
+   "DERMATOPHYTOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H24",
+  "category": "holdout_persona",
+  "persona": "外卖骑手",
+  "query": "夏天送餐中暑一样头晕恶心，还拉肚子，喝水也不解渴",
+  "mode": "clue",
+  "expected_codes": [
+   "CHOLERA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H25",
+  "category": "holdout_persona",
+  "persona": "宝妈",
+  "query": "闺女下面痒，白带像豆腐渣一样，坐立不安",
+  "mode": "clue",
+  "expected_codes": [
+   "CANDIDIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H26",
+  "category": "holdout_persona",
+  "persona": "农村老人",
+  "query": "腰上起了一溜水泡，疼得睡不着觉，像针扎一样",
+  "mode": "clue",
+  "expected_codes": [
+   "HERPES_ZOSTER_SHINGLES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H27",
+  "category": "holdout_persona",
+  "persona": "白领",
+  "query": "公司体检胸片有个阴影，医生让我去专科看看，我不咳嗽也不发烧",
+  "mode": "clue",
+  "expected_codes": [
+   "TUBERCULOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H28",
+  "category": "holdout_persona",
+  "persona": "司机",
+  "query": "在云南边境跑车，回来发烧到四十度，冷得直哆嗦",
+  "mode": "clue",
+  "expected_codes": [
+   "MALARIA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H29",
+  "category": "holdout_persona",
+  "persona": "大学生",
+  "query": "游泳回来耳朵疼，听东西闷闷的，还流水",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "H30",
+  "category": "holdout_persona",
+  "persona": "中学生",
+  "query": "脸上长满了痘痘，挤了还留疤，同学都笑我",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ }
+]

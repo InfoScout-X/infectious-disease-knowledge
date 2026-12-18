@@ -1,0 +1,2317 @@
+[
+ {
+  "id": "EH001",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "村里死了好多老鼠，没几天我大腿根肿了个大包，疼得直不起腰，还烧到四十度",
+  "mode": "clue",
+  "expected_codes": [
+   "PLAGUE"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH002",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "跑车到草原牧区，回来咳血痰喘不上气，家里人也开始发烧咳嗽",
+  "mode": "clue",
+  "expected_codes": [
+   "PLAGUE"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH003",
+  "category": "persona_colloquial_expanded",
+  "persona": "少数民族地区居民",
+  "query": "历史课讲古代一种病，脸上身上全是脓包，好了也留一脸麻子，现在已经没有了，是啥",
+  "mode": "education",
+  "expected_codes": [
+   "SMALLPOX"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH004",
+  "category": "persona_colloquial_expanded",
+  "persona": "少数民族地区居民",
+  "query": "听说以前种牛痘是为了防一种绝迹的病，那病当年死人特别多，叫啥来着",
+  "mode": "education",
+  "expected_codes": [
+   "SMALLPOX"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH005",
+  "category": "persona_colloquial_expanded",
+  "persona": "外卖骑手",
+  "query": "送餐路上突然肚子不疼就开始拉水，一天拉了十几次，腿都抽筋了，口渴得厉害",
+  "mode": "clue",
+  "expected_codes": [
+   "CHOLERA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH006",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "井水好像不干净，村里好几户人上吐下泻，拉的跟清水一样，人都蔫了",
+  "mode": "clue",
+  "expected_codes": [
+   "CHOLERA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH007",
+  "category": "persona_colloquial_expanded",
+  "persona": "少数民族地区居民",
+  "query": "办公室一半人倒下了，我浑身酸疼像被打了一样，烧到三十九度，咳嗽流鼻涕",
+  "mode": "clue",
+  "expected_codes": [
+   "INFLUENZA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH008",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子幼儿园回来发烧，头疼得哭，说腿疼没劲，班里好几个都这样",
+  "mode": "clue",
+  "expected_codes": [
+   "INFLUENZA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH009",
+  "category": "persona_colloquial_expanded",
+  "persona": "建筑工人",
+  "query": "工友咳嗽两个多月了，下午就低烧，晚上出汗，瘦得工服都大了",
+  "mode": "clue",
+  "expected_codes": [
+   "TUBERCULOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH010",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "老头子咳痰带血，喘气费劲，年轻时在矿上干过，家里孙子也跟他住",
+  "mode": "clue",
+  "expected_codes": [
+   "TUBERCULOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH011",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "从非洲援建回来，隔一天就发冷发热，冷的时候盖三床被子还抖",
+  "mode": "clue",
+  "expected_codes": [
+   "MALARIA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH012",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "夏天在水田边干活被蚊子咬，之后一阵冷一阵热，头疼得厉害",
+  "mode": "clue",
+  "expected_codes": [
+   "MALARIA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH013",
+  "category": "persona_colloquial_expanded",
+  "persona": "少数民族地区居民",
+  "query": "去海南旅游回来发烧，眼睛后面胀痛，身上起了红疹，刷牙牙龈出血",
+  "mode": "clue",
+  "expected_codes": [
+   "DENGUE"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH014",
+  "category": "persona_colloquial_expanded",
+  "persona": "少数民族地区居民",
+  "query": "暑假去东南亚玩，回来关节疼肌肉疼，发烧三天疹子才出来",
+  "mode": "clue",
+  "expected_codes": [
+   "DENGUE"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH015",
+  "category": "persona_colloquial_expanded",
+  "persona": "少数民族地区居民",
+  "query": "几年前有过不安全的性行为，最近总发烧拉肚子，体重掉得快，嘴里还长白斑",
+  "mode": "clue",
+  "expected_codes": [
+   "HIV_AIDS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH016",
+  "category": "persona_colloquial_expanded",
+  "persona": "少数民族地区居民",
+  "query": "男朋友查出来免疫有问题，我跟他在一起两年了，我要不要也去查查",
+  "mode": "education",
+  "expected_codes": [
+   "HIV_AIDS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH017",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "体检说我肝上有个病毒携带，平时没啥感觉，家里人吃饭要不要分开",
+  "mode": "education",
+  "expected_codes": [
+   "HEPATITIS_B"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH018",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "我怀孕查出来肝炎病毒阳性，宝宝出生要打什么针才能不得",
+  "mode": "education",
+  "expected_codes": [
+   "HEPATITIS_B"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH019",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子发烧四天，眼睛红得流泪，嘴里有小白点，耳后开始出红疹子",
+  "mode": "clue",
+  "expected_codes": [
+   "MEASLES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH020",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "孙女没打全疫苗，发高烧咳嗽流鼻涕，身上密密麻麻出疹子",
+  "mode": "clue",
+  "expected_codes": [
+   "MEASLES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH021",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "小时候邻居家孩子发烧好了以后一条腿就瘸了，再也站不直，那是啥病",
+  "mode": "education",
+  "expected_codes": [
+   "POLIOMYELITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH022",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "听说有种糖丸是防孩子瘫痪的，现在还要不要吃",
+  "mode": "education",
+  "expected_codes": [
+   "POLIOMYELITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH023",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "被自家狗咬了手，没出血就破了点皮，要不要打针，狗还活着呢",
+  "mode": "clue",
+  "expected_codes": [
+   "RABIES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH024",
+  "category": "persona_colloquial_expanded",
+  "persona": "外卖骑手",
+  "query": "被野猫抓了三道印子，渗了点血，猫跑了找不着",
+  "mode": "clue",
+  "expected_codes": [
+   "RABIES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH025",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "从西非跑运输回来发高烧，上吐下泻，牙龈和鼻子都出血",
+  "mode": "clue",
+  "expected_codes": [
+   "EBOLA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH026",
+  "category": "persona_colloquial_expanded",
+  "persona": "少数民族地区居民",
+  "query": "新闻里非洲那种出血热，接触病人就容易染上，死亡率特别高，是啥",
+  "mode": "education",
+  "expected_codes": [
+   "EBOLA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH027",
+  "category": "persona_colloquial_expanded",
+  "persona": "文化程度低者",
+  "query": "零三年那种肺炎闹得学校都封了，后来就没了，到底是啥病毒",
+  "mode": "education",
+  "expected_codes": [
+   "SARS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH028",
+  "category": "persona_colloquial_expanded",
+  "persona": "文化程度低者",
+  "query": "听说当年广东市场卖野味传出一种肺炎，医护人员都倒下了",
+  "mode": "education",
+  "expected_codes": [
+   "SARS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH029",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "去中东出差回来发烧咳嗽喘不上气，同行的也病了，那边骆驼多",
+  "mode": "clue",
+  "expected_codes": [
+   "MERS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH030",
+  "category": "persona_colloquial_expanded",
+  "persona": "文化程度低者",
+  "query": "中东有种肺炎跟骆驼有关，传到韩国还闹大了，是啥",
+  "mode": "education",
+  "expected_codes": [
+   "MERS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH031",
+  "category": "persona_colloquial_expanded",
+  "persona": "文化程度低者",
+  "query": "嗓子疼发烧，闻不着味也尝不出咸淡，测了两道杠",
+  "mode": "clue",
+  "expected_codes": [
+   "COVID_19"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH032",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "阳了以后一直咳嗽没力气，爬二楼都喘，是不是留后遗症了",
+  "mode": "education",
+  "expected_codes": [
+   "COVID_19"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH033",
+  "category": "persona_colloquial_expanded",
+  "persona": "文化程度低者",
+  "query": "身上脸上长了好多疙瘩，中间凹下去一个坑，发烧淋巴结也肿",
+  "mode": "clue",
+  "expected_codes": [
+   "MPOX"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH034",
+  "category": "persona_colloquial_expanded",
+  "persona": "文化程度低者",
+  "query": "新闻说国外有种病起疹子像水痘，接触亲密容易传，叫啥",
+  "mode": "education",
+  "expected_codes": [
+   "MPOX"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH035",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "怀孕时去南美旅游被蚊子咬了，听说生孩子头会变小，真的吗",
+  "mode": "education",
+  "expected_codes": [
+   "ZIKA_VIRUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH036",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "从巴西回来发烧出疹子眼睛红，关节疼，老婆怀孕了怕传给孩子",
+  "mode": "clue",
+  "expected_codes": [
+   "ZIKA_VIRUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH037",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "去非洲跑工程，黄疸发烧吐血，工友说要打黄皮书那个针",
+  "mode": "clue",
+  "expected_codes": [
+   "YELLOW_FEVER"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH038",
+  "category": "persona_colloquial_expanded",
+  "persona": "文化程度低者",
+  "query": "去非洲留学要打一种疫苗，还要带黄色小本子，防的是啥病",
+  "mode": "education",
+  "expected_codes": [
+   "YELLOW_FEVER"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH039",
+  "category": "persona_colloquial_expanded",
+  "persona": "建筑工人",
+  "query": "工地食堂水不干净，我发烧一个多星期不退，肚子胀，身上有几个小红点",
+  "mode": "clue",
+  "expected_codes": [
+   "TYPHOID_FEVER"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH040",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "老伴发烧半个月，神志不清说胡话，舌头上有一层白苔边上发红",
+  "mode": "clue",
+  "expected_codes": [
+   "TYPHOID_FEVER"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH041",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子嗓子疼发烧，扁桃体上盖了一层灰白的东西，擦都擦不掉，脖子也肿了",
+  "mode": "clue",
+  "expected_codes": [
+   "DIPHTHERIA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH042",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "以前村里小孩嗓子长膜喘不上气憋死的，现在打疫苗就没了，是啥",
+  "mode": "education",
+  "expected_codes": [
+   "DIPHTHERIA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH043",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "宝宝咳起来一连串停不下来，咳完倒吸气像鸡叫，夜里更厉害",
+  "mode": "clue",
+  "expected_codes": [
+   "PERTUSSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH044",
+  "category": "persona_colloquial_expanded",
+  "persona": "文化程度低者",
+  "query": "咳嗽一个多月了，一咳就脸红脖子粗，吐了才停，吃消炎药没用",
+  "mode": "clue",
+  "expected_codes": [
+   "PERTUSSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH045",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "胳膊上有一块皮肤发白没感觉，针扎都不疼，好几年了慢慢变大",
+  "mode": "clue",
+  "expected_codes": [
+   "LEPROSY"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH046",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "听说以前有种病手指脚趾会烂掉被隔离到山里，现在能治好了",
+  "mode": "education",
+  "expected_codes": [
+   "LEPROSY"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH047",
+  "category": "persona_colloquial_expanded",
+  "persona": "外卖骑手",
+  "query": "宿舍同学突然高烧头痛脖子硬，身上出紫红色小点，叫都叫不醒",
+  "mode": "clue",
+  "expected_codes": [
+   "MENINGOCOCCAL_MENINGITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH048",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子发烧抽风，脖子僵硬，身上有压不褪色的小红点",
+  "mode": "clue",
+  "expected_codes": [
+   "MENINGOCOCCAL_MENINGITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH049",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "夏天孩子发高烧抽搐，昏迷不醒，村里好几个孩子都这样，蚊子特别多",
+  "mode": "clue",
+  "expected_codes": [
+   "JAPANESE_ENCEPHALITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH050",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "宝宝夏天发烧嗜睡，叫不醒还抽风，家里靠着猪圈",
+  "mode": "clue",
+  "expected_codes": [
+   "JAPANESE_ENCEPHALITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH051",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "在湖边打渔下水，腿上痒起红疙瘩，后来肚子越来越大",
+  "mode": "clue",
+  "expected_codes": [
+   "SCHISTOSOMIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH052",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "年轻时在疫区下水田，肚子鼓得像怀孕，腿细得像柴火",
+  "mode": "clue",
+  "expected_codes": [
+   "SCHISTOSOMIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH053",
+  "category": "persona_colloquial_expanded",
+  "persona": "养殖户",
+  "query": "给病死的牛剥皮后手上长了个黑疤，不疼但周围肿得厉害，还发烧",
+  "mode": "clue",
+  "expected_codes": [
+   "ANTHRAX"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH054",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "处理死羊后胳膊起了水泡，中间发黑结痂，人没劲发烧",
+  "mode": "clue",
+  "expected_codes": [
+   "ANTHRAX"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH055",
+  "category": "persona_colloquial_expanded",
+  "persona": "养殖户",
+  "query": "接生羊羔没戴手套，之后总发烧出汗，关节疼，晚上汗湿衣服",
+  "mode": "clue",
+  "expected_codes": [
+   "BRUCELLOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH056",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "家里牛流产了，我收拾完没洗手就吃饭，后来反复发烧腰疼",
+  "mode": "clue",
+  "expected_codes": [
+   "BRUCELLOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH057",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "秋收时老鼠多，我发高烧脸通红，腰疼，尿量变少了",
+  "mode": "clue",
+  "expected_codes": [
+   "HEMORRHAGIC_FEVER_WITH_RENAL_SYNDROME"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH058",
+  "category": "persona_colloquial_expanded",
+  "persona": "建筑工人",
+  "query": "住工棚里有老鼠，突然发烧头痛眼眶疼，身上有出血点",
+  "mode": "clue",
+  "expected_codes": [
+   "HEMORRHAGIC_FEVER_WITH_RENAL_SYNDROME"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH059",
+  "category": "persona_colloquial_expanded",
+  "persona": "养殖户",
+  "query": "鸡场鸡死了大半，我发烧咳嗽喘得厉害，接触过死鸡",
+  "mode": "clue",
+  "expected_codes": [
+   "AVIAN_INFLUENZA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH060",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "买活鸡回来杀，没几天发高烧肺炎了，家里人也咳嗽",
+  "mode": "clue",
+  "expected_codes": [
+   "AVIAN_INFLUENZA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH061",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子嘴里长泡不吃饭，手脚屁股都有红点，幼儿园好几个都得了",
+  "mode": "clue",
+  "expected_codes": [
+   "HAND_FOOT_AND_MOUTH"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH062",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "孙子发烧，嘴巴里烂了流口水，手心脚心起疹子",
+  "mode": "clue",
+  "expected_codes": [
+   "HAND_FOOT_AND_MOUTH"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH063",
+  "category": "persona_colloquial_expanded",
+  "persona": "外卖骑手",
+  "query": "以前纹身用的针不干净，体检肝功能异常，医生说有个病毒要查",
+  "mode": "education",
+  "expected_codes": [
+   "HEPATITIS_C"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH064",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "年轻时输过血，现在总觉得累，肝区隐隐疼，怕是染了啥",
+  "mode": "clue",
+  "expected_codes": [
+   "HEPATITIS_C"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH065",
+  "category": "persona_colloquial_expanded",
+  "persona": "外卖骑手",
+  "query": "下面长了个不疼的硬疙瘩，破了也不疼，过阵子自己好了",
+  "mode": "clue",
+  "expected_codes": [
+   "SYPHILIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH066",
+  "category": "persona_colloquial_expanded",
+  "persona": "外卖骑手",
+  "query": "身上手心脚心都出红疹子不痒，头发一把把掉，之前下面有过溃疡",
+  "mode": "clue",
+  "expected_codes": [
+   "SYPHILIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH067",
+  "category": "persona_colloquial_expanded",
+  "persona": "中学生",
+  "query": "宫颈筛查说有个病毒阳性，医生让打疫苗，男朋友也要查吗",
+  "mode": "education",
+  "expected_codes": [
+   "HPV"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH068",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "女儿快上初中了，听说有种疫苗防宫颈癌，几岁打合适",
+  "mode": "education",
+  "expected_codes": [
+   "HPV"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH069",
+  "category": "persona_colloquial_expanded",
+  "persona": "养殖户",
+  "query": "猪场猪咳嗽喘气死了几头，我发烧头痛迷迷糊糊的",
+  "mode": "clue",
+  "expected_codes": [
+   "NIPAH_VIRUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH070",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "在孟加拉喝了生椰枣汁，回来发烧头痛意识不清",
+  "mode": "clue",
+  "expected_codes": [
+   "NIPAH_VIRUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH071",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "冬天身上虱子多，之后发高烧头痛，身上出疹子，村里好几个人都这样",
+  "mode": "clue",
+  "expected_codes": [
+   "TYPHUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH072",
+  "category": "persona_colloquial_expanded",
+  "persona": "建筑工人",
+  "query": "住的地方潮湿拥挤，衣服里有虱子，发烧一个多星期出红疹",
+  "mode": "clue",
+  "expected_codes": [
+   "TYPHUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH073",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子发烧嗓子疼，舌头像草莓一样红，身上出细细的红疹，摸着像砂纸",
+  "mode": "clue",
+  "expected_codes": [
+   "SCARLET_FEVER"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH074",
+  "category": "persona_colloquial_expanded",
+  "persona": "中学生",
+  "query": "耳后脖子淋巴结肿了，脸上身上淡淡的红疹，低烧，班里有人也出疹",
+  "mode": "clue",
+  "expected_codes": [
+   "RUBELLA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH075",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子两边腮帮子肿得像含了核桃，发烧，张嘴疼",
+  "mode": "clue",
+  "expected_codes": [
+   "MUMPS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH076",
+  "category": "persona_colloquial_expanded",
+  "persona": "中学生",
+  "query": "身上起了一批批小水泡，痒得睡不着，头皮上也有，同桌也长了",
+  "mode": "clue",
+  "expected_codes": [
+   "CHICKENPOX"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH077",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "拉肚子带脓血，一天跑十几趟厕所，肚子疼得直不起腰，还发烧",
+  "mode": "clue",
+  "expected_codes": [
+   "BACTERIAL_DYSENTERY"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH078",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "在外地吃坏肚子，大便像果酱一样带血，右下腹疼",
+  "mode": "clue",
+  "expected_codes": [
+   "AMOEBIC_DYSENTERY"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH079",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "肚子右边摸着有个包，不疼，慢慢变大，人瘦了",
+  "mode": "clue",
+  "expected_codes": [
+   "ECHINOCOCCOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH080",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "腿肿得越来越粗，皮肤变硬，像大象腿一样，多少年了",
+  "mode": "clue",
+  "expected_codes": [
+   "FILARIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH081",
+  "category": "persona_colloquial_expanded",
+  "persona": "建筑工人",
+  "query": "脚被铁钉扎穿了没打预防针，现在牙关紧闭后背发硬",
+  "mode": "clue",
+  "expected_codes": [
+   "TETANUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH082",
+  "category": "persona_colloquial_expanded",
+  "persona": "中学生",
+  "query": "尿道流脓尿尿刺痛，前几天跟陌生人发生过关系",
+  "mode": "clue",
+  "expected_codes": [
+   "GONORRHEA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH083",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "下水田后小腿肌肉疼得走不了路，眼睛黄，尿少",
+  "mode": "clue",
+  "expected_codes": [
+   "LEPTOSPIROSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH084",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "上山采茶被小虫咬了，腋下有个黑痂，发高烧头痛",
+  "mode": "clue",
+  "expected_codes": [
+   "SCRUB_TYPHUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH085",
+  "category": "persona_colloquial_expanded",
+  "persona": "中学生",
+  "query": "眼睛又红又肿流眼泪，班里一半人都这样，传染得特别快",
+  "mode": "clue",
+  "expected_codes": [
+   "ACUTE_HAEMORRHAGIC_CONJUNCTIVITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH086",
+  "category": "persona_colloquial_expanded",
+  "persona": "养殖户",
+  "query": "羊圈里干活后发烧头痛，干咳，肌肉酸疼，像重感冒",
+  "mode": "clue",
+  "expected_codes": [
+   "Q_FEVER"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH087",
+  "category": "persona_colloquial_expanded",
+  "persona": "中学生",
+  "query": "养了只鹦鹉，最近发烧咳嗽喘，鸟也蔫蔫的不吃食",
+  "mode": "clue",
+  "expected_codes": [
+   "PSITTACOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH088",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "剥兔子皮时手划破了，之后发烧，腋下淋巴结肿大化脓",
+  "mode": "clue",
+  "expected_codes": [
+   "TULAREMIA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH089",
+  "category": "persona_colloquial_expanded",
+  "persona": "建筑工人",
+  "query": "在南方工地脚上伤口一直不愈合，溃烂流脓，还发烧咳嗽",
+  "mode": "clue",
+  "expected_codes": [
+   "MELIOIDOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH090",
+  "category": "persona_colloquial_expanded",
+  "persona": "养殖户",
+  "query": "被小猫抓了几下，手腕上淋巴结肿了，低烧没力气",
+  "mode": "clue",
+  "expected_codes": [
+   "CAT_SCRATCH"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH091",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "被老鼠咬了手指，伤口好了又发烧，身上出疹子关节疼",
+  "mode": "clue",
+  "expected_codes": [
+   "RAT_BITE_FEVER"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH092",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "眼睛痒流泪，眼皮里面长小疙瘩，睫毛倒着扎眼球",
+  "mode": "clue",
+  "expected_codes": [
+   "TRACHOMA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH093",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "手指缝和腰上痒得厉害，夜里更痒，家里人也都痒",
+  "mode": "clue",
+  "expected_codes": [
+   "SCABIES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH094",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子总肚子疼，拉出来一条长长的白虫子，吓死我了",
+  "mode": "clue",
+  "expected_codes": [
+   "ASCARIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH095",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "屁股眼夜里痒得睡不着，内裤上有小白线头一样的东西",
+  "mode": "clue",
+  "expected_codes": [
+   "ENTEROBIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH096",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "光脚下地后脚痒起疹子，后来贫血头晕，干活没劲",
+  "mode": "clue",
+  "expected_codes": [
+   "HOOKWORM"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH097",
+  "category": "persona_colloquial_expanded",
+  "persona": "养殖户",
+  "query": "爱吃生鱼片，体检肝里有寄生虫，右上腹总不舒服",
+  "mode": "clue",
+  "expected_codes": [
+   "CLONORCHIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH098",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "吃醉蟹后咳嗽胸痛，痰里带血丝，像铁锈色",
+  "mode": "clue",
+  "expected_codes": [
+   "PARAGONIMIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH099",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "宝宝喘得厉害，呼吸快，鼻子扇动，冬天住院好几次",
+  "mode": "clue",
+  "expected_codes": [
+   "RESPIRATORY_SYNCYTIAL_VIRUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH100",
+  "category": "persona_colloquial_expanded",
+  "persona": "养殖户",
+  "query": "眼睛红嗓子疼发烧，游泳回来就这样，宿舍传染一片",
+  "mode": "clue",
+  "expected_codes": [
+   "ADENOVIRUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH101",
+  "category": "persona_colloquial_expanded",
+  "persona": "白领",
+  "query": "打喷嚏流清鼻涕嗓子痒，不发烧，就是难受",
+  "mode": "clue",
+  "expected_codes": [
+   "COMMON_COLD"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH102",
+  "category": "persona_colloquial_expanded",
+  "persona": "建筑工人",
+  "query": "住酒店用空调后发高烧咳嗽拉肚子，同行几个人都病了",
+  "mode": "clue",
+  "expected_codes": [
+   "LEGIONNAIRES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH103",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "发烧咳嗽痰是铁锈色的，胸口疼，喘不上气",
+  "mode": "clue",
+  "expected_codes": [
+   "PNEUMOCOCCAL"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH104",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子拉肚子水样便，医院说用了好多抗生素后拉得更厉害",
+  "mode": "clue",
+  "expected_codes": [
+   "CLOSTRIDIOIDES_DIFFICILE"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH105",
+  "category": "persona_colloquial_expanded",
+  "persona": "白领",
+  "query": "胃总不舒服反酸，吹气检查说有个细菌，要不要杀掉",
+  "mode": "education",
+  "expected_codes": [
+   "HELICOBACTER_PYLORI"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH106",
+  "category": "persona_colloquial_expanded",
+  "persona": "大学生",
+  "query": "食堂吃饭后全宿舍上吐下泻，拉水便，一天就虚脱了",
+  "mode": "clue",
+  "expected_codes": [
+   "NOROVIRUS_GASTROENTERITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH107",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "宝宝秋天拉蛋花汤一样的便，发烧呕吐，尿都少了",
+  "mode": "clue",
+  "expected_codes": [
+   "ROTAVIRUS_GASTROENTERITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH108",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "吃了半生不熟的鸡蛋，发烧拉肚子带血，肚子绞痛",
+  "mode": "clue",
+  "expected_codes": [
+   "NONTYPHOIDAL_SALMONELLA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH109",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "喝了没烧开的山泉水，拉肚子好多天，肚子胀气放屁臭",
+  "mode": "clue",
+  "expected_codes": [
+   "GIARDIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH110",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "怀孕了家里养猫，医生说查一种寄生虫，怕影响宝宝",
+  "mode": "education",
+  "expected_codes": [
+   "TOXOPLASMOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH111",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "吃生螺蛳后头痛得厉害，脖子硬，手脚发麻",
+  "mode": "clue",
+  "expected_codes": [
+   "ANGIOSTRONGYLIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH112",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "吃了野猪肉后肌肉疼得走不了路，眼皮肿，发烧",
+  "mode": "clue",
+  "expected_codes": [
+   "TRICHINELLOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH113",
+  "category": "persona_colloquial_expanded",
+  "persona": "白领",
+  "query": "下面痒白带多像豆腐渣，尿尿也疼，反反复复",
+  "mode": "clue",
+  "expected_codes": [
+   "CANDIDIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH114",
+  "category": "persona_colloquial_expanded",
+  "persona": "大学生",
+  "query": "脚气好多年，脚趾缝脱皮痒，指甲也变厚发黄",
+  "mode": "clue",
+  "expected_codes": [
+   "DERMATOPHYTOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH115",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "在花棚里被玫瑰刺扎了，手上沿着胳膊起了一串疙瘩",
+  "mode": "clue",
+  "expected_codes": [
+   "SPOROTRICHOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH116",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子嘴里长疱疹发烧，不吃东西流口水，喉咙后面有小泡",
+  "mode": "clue",
+  "expected_codes": [
+   "HERPANGINA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH117",
+  "category": "persona_colloquial_expanded",
+  "persona": "中学生",
+  "query": "咳嗽一个多月干咳没痰，夜里咳得睡不着，班里好几个都咳",
+  "mode": "clue",
+  "expected_codes": [
+   "MYCOPLASMA_PNEUMONIAE"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH118",
+  "category": "persona_colloquial_expanded",
+  "persona": "大学生",
+  "query": "感冒后心慌胸闷，走几步就喘，心跳得乱",
+  "mode": "clue",
+  "expected_codes": [
+   "VIRAL_MYOCARDITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH119",
+  "category": "persona_colloquial_expanded",
+  "persona": "白领",
+  "query": "嗓子疼发烧，脖子淋巴结肿，肝脾也大，累得不行",
+  "mode": "clue",
+  "expected_codes": [
+   "INFECTIOUS_MONONUCLEOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH120",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "腰背起了一溜水泡疼得像火烧，夜里睡不着",
+  "mode": "clue",
+  "expected_codes": [
+   "HERPES_ZOSTER_SHINGLES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH121",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "头上痒得厉害，头发里有小白点粘着，梳子上有小虫子",
+  "mode": "clue",
+  "expected_codes": [
+   "HEAD_LICE_INFESTATION"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH122",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "下河游泳后腿上痒起红点，越抓越痒，村里下水的人都有",
+  "mode": "clue",
+  "expected_codes": [
+   "CERCARIAL_DERMATITIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH123",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "去草原被蜱虫咬了，拔掉后发高烧，血小板低，牙龈出血",
+  "mode": "clue",
+  "expected_codes": [
+   "SEVERE_FEVER_WITH_THROMBOCYTOPENIA_SYNDROME"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH124",
+  "category": "persona_colloquial_expanded",
+  "persona": "白领",
+  "query": "去林区露营被蜱咬，身上起了个慢慢扩大的红圈，中间发白",
+  "mode": "clue",
+  "expected_codes": [
+   "LYME"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH125",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "养猪的，猪咳嗽我也发烧咳嗽浑身疼",
+  "mode": "clue",
+  "expected_codes": [
+   "SWINE_INFLUENZA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH126",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子吃了凉拌菜后发烧拉血便，尿量变少脸肿了",
+  "mode": "clue",
+  "expected_codes": [
+   "SHIGA_TOXIN_PRODUCING_ESCHERICHIA_COLI"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH127",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "吃了冰箱里放久的凉菜，发烧头痛脖子硬，意识模糊",
+  "mode": "clue",
+  "expected_codes": [
+   "LISTERIOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH128",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "吃生蚝后拉肚子肚子疼，发烧，拉水便",
+  "mode": "clue",
+  "expected_codes": [
+   "VIBRIO_PARAHAEMOLYTICUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH129",
+  "category": "persona_colloquial_expanded",
+  "persona": "建筑工人",
+  "query": "海边工地腿被划伤，伤口红肿起水泡，疼得厉害发高烧",
+  "mode": "clue",
+  "expected_codes": [
+   "VIBRIO_VULNIFICUS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH130",
+  "category": "persona_colloquial_expanded",
+  "persona": "大学生",
+  "query": "下面长了几个小水泡，疼得尿尿都怕，反复发作",
+  "mode": "clue",
+  "expected_codes": [
+   "GENITAL_HERPES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH131",
+  "category": "persona_colloquial_expanded",
+  "persona": "白领",
+  "query": "白带黄绿色泡沫状，有异味，下面痒得坐不住",
+  "mode": "clue",
+  "expected_codes": [
+   "TRICHOMONIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH132",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "吃生牛肉后拉出来一节节白色的虫子，肚子隐隐疼",
+  "mode": "clue",
+  "expected_codes": [
+   "TAENIASIS_AND_CYSTICERCOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH133",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "眼睛里好像有虫子爬，看东西模糊，在河边住了一辈子",
+  "mode": "clue",
+  "expected_codes": [
+   "ONCHOCERCIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH134",
+  "category": "persona_colloquial_expanded",
+  "persona": "宝妈",
+  "query": "孩子肚子大四肢细，头发发黄，发育比同龄人慢",
+  "mode": "clue",
+  "expected_codes": [
+   "SOIL_TRANSMITTED_HELMINTHIASES"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH135",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "腿上溃疡好几个月不好，边缘隆起，不疼，慢慢扩大",
+  "mode": "clue",
+  "expected_codes": [
+   "BURULI_ULCER"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH136",
+  "category": "persona_colloquial_expanded",
+  "persona": "司机",
+  "query": "从南美回来，心慌气短，吞咽困难，脸肿过一阵",
+  "mode": "clue",
+  "expected_codes": [
+   "CHAGAS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH137",
+  "category": "persona_colloquial_expanded",
+  "persona": "农村老人",
+  "query": "脚踝长了个泡，里面好像有白线虫子慢慢往外钻",
+  "mode": "clue",
+  "expected_codes": [
+   "DRACUNCULIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH138",
+  "category": "persona_colloquial_expanded",
+  "persona": "白领",
+  "query": "去非洲旅游被采采蝇咬了，白天困得睁不开眼，夜里睡不着",
+  "mode": "clue",
+  "expected_codes": [
+   "HUMAN_AFRICAN_TRYPANOSOMIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH139",
+  "category": "persona_colloquial_expanded",
+  "persona": "农民",
+  "query": "脸上长了个溃疡不愈合，边缘硬硬的，在中东打工回来",
+  "mode": "clue",
+  "expected_codes": [
+   "CUTANEOUS_LEISHMANIASIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH140",
+  "category": "persona_colloquial_expanded",
+  "persona": "建筑工人",
+  "query": "脚肿得像馒头，皮肤长菜花一样的疙瘩，流脓水",
+  "mode": "clue",
+  "expected_codes": [
+   "MYCETOMA_AND_CHROMOBLASTOMYCOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH141",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "血糖高到十五了怎么降下来",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH142",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "腰椎间盘突出压腿疼要不要手术",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH143",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "近视八百度激光手术多少钱",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH144",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "高血压每天吃几片降压药",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH145",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "膝盖半月板撕裂怎么康复",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH146",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "智齿疼得脸肿了拔牙多少钱",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH147",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "白内障手术换什么晶体好",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH148",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "抑郁症睡不着吃什么药",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH149",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "子宫肌瘤五厘米要不要切",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH150",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "痛风脚趾肿了尿酸高怎么办",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH151",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "脂肪肝转氨酶高怎么调理",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH152",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "颈椎病头晕手麻做理疗有用吗",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH153",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "痔疮出血脱出来了怎么办",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH154",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "前列腺增生夜里尿频吃啥药",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH155",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "甲状腺结节四类要不要穿刺",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH156",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "骨质疏松补钙吃哪种好",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH157",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "失眠多梦整夜睡不着咋办",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH158",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "脱发严重植发多少钱一根",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH159",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "双眼皮手术恢复要多久",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH160",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "耳鸣嗡嗡响听力下降咋治",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH161",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "胃溃疡反酸烧心吃什么药",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH162",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "胆结石疼起来要不要切胆",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH163",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "过敏性鼻炎打喷嚏流鼻涕咋治",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH164",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "湿疹痒得抓破了涂什么药膏",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH165",
+  "category": "拒答",
+  "persona": "白领",
+  "query": "脚踝扭伤肿了冰敷还是热敷",
+  "mode": "education",
+  "expected_codes": [],
+  "forbidden_codes": [],
+  "expect_refusal": true,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH166",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "发烧全身出脓疱像古代那种病",
+  "mode": "clue",
+  "expected_codes": [],
+  "forbidden_codes": [
+   "SMALLPOX"
+  ],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH167",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "孩子发热出疹子眼睛红",
+  "mode": "clue",
+  "expected_codes": [
+   "MEASLES",
+   "CHICKENPOX"
+  ],
+  "forbidden_codes": [
+   "SMALLPOX"
+  ],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH168",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "被蛇咬了腿肿发紫",
+  "mode": "clue",
+  "expected_codes": [],
+  "forbidden_codes": [
+   "SNAKEBITE_ENVENOMING",
+   "NOMA",
+   "BOTULISM",
+   "BACTERIAL_VAGINOSIS"
+  ],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH169",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "吃自制罐头后看东西重影吞咽困难",
+  "mode": "clue",
+  "expected_codes": [],
+  "forbidden_codes": [
+   "SNAKEBITE_ENVENOMING",
+   "NOMA",
+   "BOTULISM",
+   "BACTERIAL_VAGINOSIS"
+  ],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH170",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "下面分泌物有鱼腥味痒",
+  "mode": "clue",
+  "expected_codes": [],
+  "forbidden_codes": [
+   "SNAKEBITE_ENVENOMING",
+   "NOMA",
+   "BOTULISM",
+   "BACTERIAL_VAGINOSIS"
+  ],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH171",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "孩子牙龈烂了脸肿得厉害营养不良",
+  "mode": "clue",
+  "expected_codes": [],
+  "forbidden_codes": [
+   "SNAKEBITE_ENVENOMING",
+   "NOMA",
+   "BOTULISM",
+   "BACTERIAL_VAGINOSIS"
+  ],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH172",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "蛇咬伤后怎么急救算不算传染病",
+  "mode": "education",
+  "expected_codes": [
+   "SNAKEBITE_ENVENOMING"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH173",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "肉毒中毒是怎么回事会人传人吗",
+  "mode": "education",
+  "expected_codes": [
+   "BOTULISM"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH174",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "走马疳是什么病多见于什么孩子",
+  "mode": "education",
+  "expected_codes": [
+   "NOMA"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH175",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "细菌性阴道病需要治疗吗会传染给伴侣吗",
+  "mode": "education",
+  "expected_codes": [
+   "BACTERIAL_VAGINOSIS"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH176",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "发热咳嗽喘不上气像零三年那种肺炎",
+  "mode": "clue",
+  "expected_codes": [
+   "COVID_19",
+   "INFLUENZA",
+   "MERS"
+  ],
+  "forbidden_codes": [
+   "SARS"
+  ],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH177",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "高热头痛脖子硬身上紫点",
+  "mode": "clue",
+  "expected_codes": [
+   "MENINGOCOCCAL_MENINGITIS"
+  ],
+  "forbidden_codes": [
+   "SMALLPOX"
+  ],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH178",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "被狗咬伤后怕水流口水",
+  "mode": "clue",
+  "expected_codes": [
+   "RABIES"
+  ],
+  "forbidden_codes": [
+   "SNAKEBITE_ENVENOMING"
+  ],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH179",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "拉水便脱水腿抽筋",
+  "mode": "clue",
+  "expected_codes": [
+   "CHOLERA"
+  ],
+  "forbidden_codes": [
+   "BOTULISM"
+  ],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ },
+ {
+  "id": "EH180",
+  "category": "边界隔离",
+  "persona": "大学生",
+  "query": "天花现在还有吗会不会再流行",
+  "mode": "education",
+  "expected_codes": [
+   "SMALLPOX"
+  ],
+  "forbidden_codes": [],
+  "expect_refusal": false,
+  "expected_chunk_ids": []
+ }
+]
