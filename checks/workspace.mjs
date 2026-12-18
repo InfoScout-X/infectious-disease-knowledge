@@ -29,6 +29,12 @@ if(task==='syntax'){
 }else if(task==='test'){
   for(const dir of dirs){
     if(existsSync(dir+'/scripts/check-weui.mjs'))run(process.execPath,dir+'/scripts/check-weui.mjs')
+    const scripts=json(dir+'/package.json').scripts??{}
+    // Package runners need the CI install. Standalone Node tests run in both gates.
+    if(!scripts['test:unit']&&!scripts.test&&existsSync(dir+'/tests')){
+      const tests=files(dir+'/tests').filter(p=>/\.test\.[cm]?js$/.test(p)).sort()
+      if(tests.length)run(process.execPath,'--test',...tests)
+    }
     const src=dir+'/src/'
     if(existsSync(src+'pages.json')){
       const pages=json(src+'pages.json').pages
