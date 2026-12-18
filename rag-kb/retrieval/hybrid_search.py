@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 import os
-THRESHOLD = float(os.environ.get("S_EV_THRESHOLD", "0.52"))  # 2026-12-18真实query向量296题校准：拒答门看全库最大余弦，逐hit过滤会误杀
+THRESHOLD = float(os.environ.get("S_EV_THRESHOLD", "0.55"))  # 2026-12-18真实query向量296题校准：拒答门看全库最大余弦，逐hit过滤会误杀
 # 口语/民间叫法 -> 文档术语扩展（通用领域词典：老百姓只描述感受和场景、
 # 说不出专业名词时靠它对齐医学词；向量就绪后由语义召回兜底）
 SYNONYMS = {
