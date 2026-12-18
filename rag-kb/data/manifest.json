@@ -1,0 +1,49 @@
+{
+ "version": "1.0.0",
+ "generated_from": "infectious-disease-knowledge/",
+ "source_hashes": {
+  "01-总览.md": "a63a3f21fa3881f20fdc84ba4c20d03cd7c5bd05fc9a7840d2cc0a4980381c28",
+  "02-前世今生重要事件时间线.md": "0487087ddfd299d6044b81e62f1b569c9395b231c233bf41d38877df32ee5dfd",
+  "03-重点36种档案.md": "0a164e0bc101b0193d46ba5460cc7a039425223e39fcc9ac18b0d1d3742d1268",
+  "04-全量目录与简卡.md": "e347946fb455dcbbf6174cc121be7f628ee291d5022312232054c4e864afd2fa",
+  "05-来源与配图授权.md": "833050ecbb2363ba934264a003d26631c0044ff95d6dd0f06ace6aebe0451b24",
+  "catalog.csv": "4ddccabf47b9357878bf5e7a13e3aebfa18320e65cae962b9a8d117d92bcd728"
+ },
+ "taxonomy_count": 188,
+ "reconcile": {
+  "catalog_rows": 188,
+  "md03_headings": 36,
+  "md04_headings": 152,
+  "matched": 188,
+  "match_rate": 1.0
+ },
+ "chunk_count": 315,
+ "chunks_by_tier": {
+  "FEATURED_36": 108,
+  "BRIEF_148": 148,
+  "APPENDIX_4": 4,
+  "TIMELINE": 47,
+  "OVERVIEW": 8
+ },
+ "chunks_by_section": {
+  "ORIGIN": 36,
+  "CLINICAL": 36,
+  "EVENTS": 36,
+  "BRIEF_CARD": 152,
+  "TIMELINE": 47,
+  "OVERVIEW": 8
+ },
+ "missing_fields": [],
+ "incremental_vs_previous": {
+  "added": [],
+  "changed": [],
+  "removed": [],
+  "unchanged": 315
+ },
+ "embedding": {
+  "status": "PENDING",
+  "model": "BAAI/bge-m3",
+  "dim": 1024,
+  "note": "排队等黔遗智承 GPU 跑完后生成；离线在线必须同模型同维度"
+ }
+}

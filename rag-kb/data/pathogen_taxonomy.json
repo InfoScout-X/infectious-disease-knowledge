@@ -1,0 +1,3062 @@
+[
+ {
+  "pathogen_code": "PLAGUE",
+  "name_cn": "鼠疫",
+  "name_en": "Plague",
+  "aliases": [
+   "黑死病",
+   "肺鼠疫",
+   "腺鼠疫"
+  ],
+  "category": "虫媒与呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_A",
+  "statutory_raw": "甲类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "http://who.int/news-room/fact-sheets/detail/Plague"
+  ]
+ },
+ {
+  "pathogen_code": "SMALLPOX",
+  "name_cn": "天花",
+  "name_en": "Smallpox",
+  "aliases": [],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定（已根除）",
+  "epidemic_status": "ERADICATED",
+  "is_classic_infectious": 1,
+  "qa_enabled": 0,
+  "source_urls": [
+   "https://www.who.int/emergencies/situations/smallpox"
+  ]
+ },
+ {
+  "pathogen_code": "CHOLERA",
+  "name_cn": "霍乱",
+  "name_en": "Cholera",
+  "aliases": [],
+  "category": "肠道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_A",
+  "statutory_raw": "甲类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/cholera"
+  ]
+ },
+ {
+  "pathogen_code": "INFLUENZA",
+  "name_cn": "流感",
+  "name_en": "Influenza",
+  "aliases": [
+   "流行性感冒",
+   "甲型H1N1",
+   "H1N1"
+  ],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/News-Room/Fact-Sheets/Detail/Influenza-(Seasonal"
+  ]
+ },
+ {
+  "pathogen_code": "TUBERCULOSIS",
+  "name_cn": "结核病",
+  "name_en": "Tuberculosis",
+  "aliases": [
+   "肺结核",
+   "痨病"
+  ],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+  ]
+ },
+ {
+  "pathogen_code": "MALARIA",
+  "name_cn": "疟疾",
+  "name_en": "Malaria",
+  "aliases": [],
+  "category": "虫媒",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/Malaria"
+  ]
+ },
+ {
+  "pathogen_code": "DENGUE",
+  "name_cn": "登革热",
+  "name_en": "Dengue",
+  "aliases": [],
+  "category": "虫媒",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue/"
+  ]
+ },
+ {
+  "pathogen_code": "HIV_AIDS",
+  "name_cn": "艾滋病",
+  "name_en": "HIV/AIDS",
+  "aliases": [
+   "HIV",
+   "AIDS"
+  ],
+  "category": "性传播与血液",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
+  ]
+ },
+ {
+  "pathogen_code": "HEPATITIS_B",
+  "name_cn": "乙型肝炎",
+  "name_en": "Hepatitis B",
+  "aliases": [],
+  "category": "性传播与血液",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
+  ]
+ },
+ {
+  "pathogen_code": "MEASLES",
+  "name_cn": "麻疹",
+  "name_en": "Measles",
+  "aliases": [],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/measles"
+  ]
+ },
+ {
+  "pathogen_code": "POLIOMYELITIS",
+  "name_cn": "脊髓灰质炎",
+  "name_en": "Poliomyelitis",
+  "aliases": [
+   "脊灰",
+   "小儿麻痹症"
+  ],
+  "category": "肠道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/poliomyelitis/"
+  ]
+ },
+ {
+  "pathogen_code": "RABIES",
+  "name_cn": "狂犬病",
+  "name_en": "Rabies",
+  "aliases": [],
+  "category": "动物源接触",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/rabies/rabies----zero-deaths-by-2030"
+  ]
+ },
+ {
+  "pathogen_code": "EBOLA",
+  "name_cn": "埃博拉",
+  "name_en": "Ebola disease",
+  "aliases": [],
+  "category": "接触传播",
+  "tier": "FEATURED_36",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/ebola-disease"
+  ]
+ },
+ {
+  "pathogen_code": "SARS",
+  "name_cn": "SARS",
+  "name_en": "SARS",
+  "aliases": [],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "HISTORICAL",
+  "is_classic_infectious": 1,
+  "qa_enabled": 0,
+  "source_urls": [
+   "https://archive.cdc.gov/www_cdc_gov/sars/about/faq.html"
+  ]
+ },
+ {
+  "pathogen_code": "MERS",
+  "name_cn": "MERS",
+  "name_en": "MERS",
+  "aliases": [],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/middle-east-respiratory-syndrome-coronavirus-(MERS-CoV"
+  ]
+ },
+ {
+  "pathogen_code": "COVID_19",
+  "name_cn": "新冠",
+  "name_en": "COVID-19",
+  "aliases": [
+   "新型冠状病毒感染",
+   "COVID-19",
+   "新冠病毒"
+  ],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19"
+  ]
+ },
+ {
+  "pathogen_code": "MPOX",
+  "name_cn": "猴痘",
+  "name_en": "Mpox",
+  "aliases": [
+   "mpox"
+  ],
+  "category": "接触传播",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/mpox"
+  ]
+ },
+ {
+  "pathogen_code": "ZIKA_VIRUS",
+  "name_cn": "寨卡病毒病",
+  "name_en": "Zika virus disease",
+  "aliases": [],
+  "category": "虫媒",
+  "tier": "FEATURED_36",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/zika-virus"
+  ]
+ },
+ {
+  "pathogen_code": "YELLOW_FEVER",
+  "name_cn": "黄热病",
+  "name_en": "Yellow fever",
+  "aliases": [],
+  "category": "虫媒",
+  "tier": "FEATURED_36",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/yellow-fever"
+  ]
+ },
+ {
+  "pathogen_code": "TYPHOID_FEVER",
+  "name_cn": "伤寒",
+  "name_en": "Typhoid fever",
+  "aliases": [],
+  "category": "肠道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/typhoid"
+  ]
+ },
+ {
+  "pathogen_code": "DIPHTHERIA",
+  "name_cn": "白喉",
+  "name_en": "Diphtheria",
+  "aliases": [],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/diphtheria"
+  ]
+ },
+ {
+  "pathogen_code": "PERTUSSIS",
+  "name_cn": "百日咳",
+  "name_en": "Pertussis",
+  "aliases": [],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/pertussis/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "LEPROSY",
+  "name_cn": "麻风",
+  "name_en": "Leprosy",
+  "aliases": [],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/leprosy"
+  ]
+ },
+ {
+  "pathogen_code": "MENINGOCOCCAL_MENINGITIS",
+  "name_cn": "流行性脑脊髓膜炎",
+  "name_en": "Meningococcal meningitis",
+  "aliases": [
+   "流脑"
+  ],
+  "category": "呼吸道",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/meningitis"
+  ]
+ },
+ {
+  "pathogen_code": "JAPANESE_ENCEPHALITIS",
+  "name_cn": "流行性乙型脑炎",
+  "name_en": "Japanese encephalitis",
+  "aliases": [
+   "乙脑",
+   "日本脑炎"
+  ],
+  "category": "病毒性虫媒病",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/japanese-encephalitis"
+  ]
+ },
+ {
+  "pathogen_code": "SCHISTOSOMIASIS",
+  "name_cn": "血吸虫病",
+  "name_en": "Schistosomiasis",
+  "aliases": [],
+  "category": "寄生虫病",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/zh/news-room/fact-Sheets/detail/schistosomiasis"
+  ]
+ },
+ {
+  "pathogen_code": "ANTHRAX",
+  "name_cn": "炭疽",
+  "name_en": "Anthrax",
+  "aliases": [],
+  "category": "细菌性人畜共患病",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://wjw.sz.gov.cn/szcdc/jkjy/jbsy/content/post_12390781.html"
+  ]
+ },
+ {
+  "pathogen_code": "BRUCELLOSIS",
+  "name_cn": "布鲁氏菌病",
+  "name_en": "Brucellosis",
+  "aliases": [],
+  "category": "细菌性人畜共患病",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://wwwn.cdc.gov/eid/article/23/2/15-1710_article"
+  ]
+ },
+ {
+  "pathogen_code": "HEMORRHAGIC_FEVER_WITH_RENAL_SYNDROME",
+  "name_cn": "肾综合征出血热",
+  "name_en": "Hemorrhagic fever with renal syndrome",
+  "aliases": [
+   "流行性出血热",
+   "汉坦病毒"
+  ],
+  "category": "病毒性鼠源病",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://pubmed.ncbi.nlm.nih.gov/41220088/"
+  ]
+ },
+ {
+  "pathogen_code": "AVIAN_INFLUENZA",
+  "name_cn": "禽流感",
+  "name_en": "Avian influenza",
+  "aliases": [
+   "H5N1",
+   "H7N9",
+   "人感染新亚型流感"
+  ],
+  "category": "病毒性人畜共患病",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/influenza-(avian-and-other-zoonotic"
+  ]
+ },
+ {
+  "pathogen_code": "HAND_FOOT_AND_MOUTH",
+  "name_cn": "手足口病",
+  "name_en": "Hand foot and mouth disease",
+  "aliases": [
+   "EV-A71",
+   "EV71"
+  ],
+  "category": "病毒性肠道传染病",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/hand-foot-mouth/default.html"
+  ]
+ },
+ {
+  "pathogen_code": "HEPATITIS_C",
+  "name_cn": "丙型肝炎",
+  "name_en": "Hepatitis C",
+  "aliases": [],
+  "category": "病毒性肝炎",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/hepatitis-C"
+  ]
+ },
+ {
+  "pathogen_code": "SYPHILIS",
+  "name_cn": "梅毒",
+  "name_en": "Syphilis",
+  "aliases": [],
+  "category": "细菌性性传播感染",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/data/gho/data/themes/topics/data-on-syphilis"
+  ]
+ },
+ {
+  "pathogen_code": "HPV",
+  "name_cn": "人乳头瘤病毒感染",
+  "name_en": "Human papillomavirus infection",
+  "aliases": [
+   "HPV",
+   "宫颈癌"
+  ],
+  "category": "病毒性性传播感染",
+  "tier": "FEATURED_36",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/human-papilloma-virus-and-cancer"
+  ]
+ },
+ {
+  "pathogen_code": "NIPAH_VIRUS",
+  "name_cn": "尼帕病毒病",
+  "name_en": "Nipah virus disease",
+  "aliases": [],
+  "category": "病毒性人畜共患病",
+  "tier": "FEATURED_36",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/nipah-virus"
+  ]
+ },
+ {
+  "pathogen_code": "TYPHUS",
+  "name_cn": "斑疹伤寒",
+  "name_en": "Typhus",
+  "aliases": [],
+  "category": "立克次体病",
+  "tier": "FEATURED_36",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/typhus/hcp/clinical-overview/clinical-overview-of-epidemic-typhus.html"
+  ]
+ },
+ {
+  "pathogen_code": "HEPATITIS_A",
+  "name_cn": "甲型肝炎",
+  "name_en": "Hepatitis A",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hepatitis/prevention"
+  ]
+ },
+ {
+  "pathogen_code": "HEPATITIS_E",
+  "name_cn": "戊型肝炎",
+  "name_en": "Hepatitis E",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/hepatitis-e"
+  ]
+ },
+ {
+  "pathogen_code": "HEPATITIS_D",
+  "name_cn": "丁型肝炎",
+  "name_en": "Hepatitis D",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hepatitis/prevention"
+  ]
+ },
+ {
+  "pathogen_code": "SCARLET_FEVER",
+  "name_cn": "猩红热",
+  "name_en": "Scarlet fever",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "RUBELLA",
+  "name_cn": "风疹",
+  "name_en": "Rubella",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/"
+  ]
+ },
+ {
+  "pathogen_code": "MUMPS",
+  "name_cn": "流行性腮腺炎",
+  "name_en": "Mumps",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "CHICKENPOX",
+  "name_cn": "水痘",
+  "name_en": "Chickenpox",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "BACTERIAL_DYSENTERY",
+  "name_cn": "细菌性痢疾",
+  "name_en": "Bacterial dysentery",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/food-safety"
+  ]
+ },
+ {
+  "pathogen_code": "AMOEBIC_DYSENTERY",
+  "name_cn": "阿米巴痢疾",
+  "name_en": "Amoebic dysentery",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/food-safety"
+  ]
+ },
+ {
+  "pathogen_code": "PARATYPHOID_FEVER",
+  "name_cn": "副伤寒",
+  "name_en": "Paratyphoid fever",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/food-safety"
+  ]
+ },
+ {
+  "pathogen_code": "VISCERAL_LEISHMANIASIS",
+  "name_cn": "黑热病",
+  "name_en": "Visceral leishmaniasis",
+  "aliases": [
+   "内脏利什曼病"
+  ],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "ECHINOCOCCOSIS",
+  "name_cn": "包虫病",
+  "name_en": "Echinococcosis",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "FILARIASIS",
+  "name_cn": "丝虫病",
+  "name_en": "Filariasis",
+  "aliases": [
+   "象皮病"
+  ],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "TETANUS",
+  "name_cn": "破伤风",
+  "name_en": "Tetanus",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类（限新生儿）",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "GONORRHEA",
+  "name_cn": "淋病",
+  "name_en": "Gonorrhea",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "LEPTOSPIROSIS",
+  "name_cn": "钩端螺旋体病",
+  "name_en": "Leptospirosis",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "SEVERE_FEVER_WITH_THROMBOCYTOPENIA_SYNDROME",
+  "name_cn": "发热伴血小板减少综合征",
+  "name_en": "Severe fever with thrombocytopenia syndrome",
+  "aliases": [
+   "SFTS"
+  ],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202408/t20240812_3771432.html"
+  ]
+ },
+ {
+  "pathogen_code": "SCRUB_TYPHUS",
+  "name_cn": "恙虫病",
+  "name_en": "Scrub typhus",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "ACUTE_HAEMORRHAGIC_CONJUNCTIVITIS",
+  "name_cn": "急性出血性结膜炎",
+  "name_en": "Acute haemorrhagic conjunctivitis",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/"
+  ]
+ },
+ {
+  "pathogen_code": "OTHER_INFECTIOUS_DIARRHOEAL_DISEASES",
+  "name_cn": "其他感染性腹泻病",
+  "name_en": "Other infectious diarrhoeal diseases",
+  "aliases": [],
+  "category": "法定补全与常见病",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/food-safety"
+  ]
+ },
+ {
+  "pathogen_code": "BURULI_ULCER",
+  "name_cn": "布鲁里溃疡",
+  "name_en": "Buruli ulcer",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "CHAGAS",
+  "name_cn": "恰加斯病",
+  "name_en": "Chagas disease",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "DRACUNCULIASIS",
+  "name_cn": "麦地那龙线虫病",
+  "name_en": "Dracunculiasis",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "FOODBORNE_TREMATODIASES",
+  "name_cn": "食源性吸虫病",
+  "name_en": "Foodborne trematodiases",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "HUMAN_AFRICAN_TRYPANOSOMIASIS",
+  "name_cn": "非洲锥虫病",
+  "name_en": "Human African trypanosomiasis",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "CUTANEOUS_LEISHMANIASIS",
+  "name_cn": "皮肤利什曼病",
+  "name_en": "Cutaneous leishmaniasis",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "LYMPHATIC_FILARIASIS",
+  "name_cn": "淋巴丝虫病",
+  "name_en": "Lymphatic filariasis",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "MYCETOMA_AND_CHROMOBLASTOMYCOSIS",
+  "name_cn": "足菌肿与着色芽生菌病",
+  "name_en": "Mycetoma and chromoblastomycosis",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "ONCHOCERCIASIS",
+  "name_cn": "盘尾丝虫病",
+  "name_en": "Onchocerciasis",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "SCABIES",
+  "name_cn": "疥疮",
+  "name_en": "Scabies",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "SOIL_TRANSMITTED_HELMINTHIASES",
+  "name_cn": "土源性蠕虫病",
+  "name_en": "Soil-transmitted helminthiases",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "TAENIASIS_AND_CYSTICERCOSIS",
+  "name_cn": "带绦虫病与囊虫病",
+  "name_en": "Taeniasis and cysticercosis",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "TRACHOMA",
+  "name_cn": "沙眼",
+  "name_en": "Trachoma",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "YAWS",
+  "name_cn": "雅司病",
+  "name_en": "Yaws",
+  "aliases": [],
+  "category": "被忽视热带病（NTD）",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "MARBURG_VIRUS",
+  "name_cn": "马尔堡病毒病",
+  "name_en": "Marburg virus disease",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/News-Room/Fact-Sheets/Detail/Marburg-Virus-Disease"
+  ]
+ },
+ {
+  "pathogen_code": "LASSA_FEVER",
+  "name_cn": "拉沙热",
+  "name_en": "Lassa fever",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/lassa-fever"
+  ]
+ },
+ {
+  "pathogen_code": "CRIMEAN_CONGO_HAEMORRHAGIC_FEVER",
+  "name_cn": "克里米亚-刚果出血热",
+  "name_en": "Crimean-Congo haemorrhagic fever",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "RIFT_VALLEY_FEVER",
+  "name_cn": "裂谷热",
+  "name_en": "Rift Valley fever",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/"
+  ]
+ },
+ {
+  "pathogen_code": "HENDRA_VIRUS",
+  "name_cn": "亨德拉病毒病",
+  "name_en": "Hendra virus disease",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/"
+  ]
+ },
+ {
+  "pathogen_code": "CHIKUNGUNYA",
+  "name_cn": "基孔肯雅热",
+  "name_en": "Chikungunya",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "OROPOUCHE_VIRUS",
+  "name_cn": "奥罗普切病毒病",
+  "name_en": "Oropouche virus disease",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "WEST_NILE_VIRUS",
+  "name_cn": "西尼罗病毒病",
+  "name_en": "West Nile virus disease",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.ecdc.europa.eu/en/ecdc-guide-safe-summer"
+  ]
+ },
+ {
+  "pathogen_code": "TICK_BORNE_ENCEPHALITIS",
+  "name_cn": "蜱传脑炎",
+  "name_en": "Tick-borne encephalitis",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.ecdc.europa.eu/en/ecdc-guide-safe-summer"
+  ]
+ },
+ {
+  "pathogen_code": "LYME",
+  "name_cn": "莱姆病",
+  "name_en": "Lyme disease",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.ecdc.europa.eu/en/ecdc-guide-safe-summer"
+  ]
+ },
+ {
+  "pathogen_code": "SWINE_INFLUENZA",
+  "name_cn": "猪流感",
+  "name_en": "Swine influenza",
+  "aliases": [],
+  "category": "新发与高风险",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_B",
+  "statutory_raw": "乙类（人感染新亚型流感）",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/"
+  ]
+ },
+ {
+  "pathogen_code": "Q_FEVER",
+  "name_cn": "Q热",
+  "name_en": "Q fever",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "PSITTACOSIS",
+  "name_cn": "鹦鹉热",
+  "name_en": "Psittacosis",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "TULAREMIA",
+  "name_cn": "兔热病",
+  "name_en": "Tularemia",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "MELIOIDOSIS",
+  "name_cn": "类鼻疽",
+  "name_en": "Melioidosis",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "CAT_SCRATCH",
+  "name_cn": "猫抓病",
+  "name_en": "Cat scratch disease",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "RAT_BITE_FEVER",
+  "name_cn": "鼠咬热",
+  "name_en": "Rat-bite fever",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "RELAPSING_FEVER",
+  "name_cn": "回归热",
+  "name_en": "Relapsing fever",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "BABESIOSIS",
+  "name_cn": "巴贝虫病",
+  "name_en": "Babesiosis",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portal.ct.gov/dph/epidemiology-and-emerging-infections/infectious-disease-fact-sheets"
+  ]
+ },
+ {
+  "pathogen_code": "TOXOPLASMOSIS",
+  "name_cn": "弓形虫病",
+  "name_en": "Toxoplasmosis",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/food-safety"
+  ]
+ },
+ {
+  "pathogen_code": "ANGIOSTRONGYLIASIS",
+  "name_cn": "广州管圆线虫病",
+  "name_en": "Angiostrongyliasis",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/food-safety"
+  ]
+ },
+ {
+  "pathogen_code": "TRICHINELLOSIS",
+  "name_cn": "旋毛虫病",
+  "name_en": "Trichinellosis",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/food-safety"
+  ]
+ },
+ {
+  "pathogen_code": "CLONORCHIASIS",
+  "name_cn": "华支睾吸虫病",
+  "name_en": "Clonorchiasis",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "PARAGONIMIASIS",
+  "name_cn": "肺吸虫病",
+  "name_en": "Paragonimiasis",
+  "aliases": [],
+  "category": "人畜共患与媒介相关",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/health-topics/neglected-tropical-diseases"
+  ]
+ },
+ {
+  "pathogen_code": "RESPIRATORY_SYNCYTIAL_VIRUS",
+  "name_cn": "呼吸道合胞病毒感染",
+  "name_en": "Respiratory syncytial virus infection",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/rsv/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "ADENOVIRUS",
+  "name_cn": "腺病毒感染",
+  "name_en": "Adenovirus infection",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/adenovirus/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "COMMON_COLD",
+  "name_cn": "普通感冒",
+  "name_en": "Common cold",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/common-cold/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "HUMAN_PARAINFLUENZA_VIRUS",
+  "name_cn": "副流感病毒感染",
+  "name_en": "Human parainfluenza virus infection",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/parainfluenza/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "HUMAN_METAPNEUMOVIRUS",
+  "name_cn": "人偏肺病毒感染",
+  "name_en": "Human metapneumovirus infection",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://medlineplus.gov/ency/article/007857.htm"
+  ]
+ },
+ {
+  "pathogen_code": "LEGIONNAIRES",
+  "name_cn": "军团病",
+  "name_en": "Legionnaires disease",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/legionella/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "PNEUMOCOCCAL",
+  "name_cn": "肺炎链球菌病",
+  "name_en": "Pneumococcal disease",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/pneumococcal/about/"
+  ]
+ },
+ {
+  "pathogen_code": "INVASIVE_HAEMOPHILUS_INFLUENZAE",
+  "name_cn": "侵袭性流感嗜血杆菌病",
+  "name_en": "Invasive Haemophilus influenzae disease",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portugues.cdc.gov/hi-disease/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "INVASIVE_GROUP_A_STREPTOCOCCAL",
+  "name_cn": "侵袭性A组链球菌病",
+  "name_en": "Invasive group A streptococcal disease",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/group-a-strep/hcp/clinical-guidance/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "STAPHYLOCOCCUS_AUREUS_INFECTION_AND_MRSA",
+  "name_cn": "金黄色葡萄球菌感染与MRSA",
+  "name_en": "Staphylococcus aureus infection and MRSA",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/mrsa/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "CLOSTRIDIOIDES_DIFFICILE",
+  "name_cn": "艰难梭菌感染",
+  "name_en": "Clostridioides difficile infection",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://portugues.cdc.gov/c-diff/hcp/clinical-overview/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "HELICOBACTER_PYLORI",
+  "name_cn": "幽门螺杆菌感染",
+  "name_en": "Helicobacter pylori infection",
+  "aliases": [],
+  "category": "呼吸道与其他细菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cancer.gov/about-cancer/causes-prevention/risk/infectious-agents/h-pylori-fact-sheet"
+  ]
+ },
+ {
+  "pathogen_code": "NOROVIRUS_GASTROENTERITIS",
+  "name_cn": "诺如病毒胃肠炎",
+  "name_en": "Norovirus gastroenteritis",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/norovirus/default.html"
+  ]
+ },
+ {
+  "pathogen_code": "ROTAVIRUS_GASTROENTERITIS",
+  "name_cn": "轮状病毒胃肠炎",
+  "name_en": "Rotavirus gastroenteritis",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/rotavirus/hcp/clinical-overview/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "NONTYPHOIDAL_SALMONELLA",
+  "name_cn": "非伤寒沙门菌感染",
+  "name_en": "Nontyphoidal Salmonella infection",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/mmwr/volumes/69/wr/mm6917a1.htm"
+  ]
+ },
+ {
+  "pathogen_code": "CAMPYLOBACTERIOSIS",
+  "name_cn": "弯曲菌病",
+  "name_en": "Campylobacteriosis",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/mmwr/volumes/69/wr/mm6917a1.htm"
+  ]
+ },
+ {
+  "pathogen_code": "SHIGA_TOXIN_PRODUCING_ESCHERICHIA_COLI",
+  "name_cn": "产志贺毒素大肠杆菌感染",
+  "name_en": "Shiga toxin-producing Escherichia coli infection",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/mmwr/volumes/69/wr/mm6917a1.htm"
+  ]
+ },
+ {
+  "pathogen_code": "LISTERIOSIS",
+  "name_cn": "李斯特菌病",
+  "name_en": "Listeriosis",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/mmwr/volumes/69/wr/mm6917a1.htm"
+  ]
+ },
+ {
+  "pathogen_code": "VIBRIO_PARAHAEMOLYTICUS",
+  "name_cn": "副溶血性弧菌感染",
+  "name_en": "Vibrio parahaemolyticus infection",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/mmwr/volumes/69/wr/mm6917a1.htm"
+  ]
+ },
+ {
+  "pathogen_code": "VIBRIO_VULNIFICUS",
+  "name_cn": "创伤弧菌感染",
+  "name_en": "Vibrio vulnificus infection",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/mmwr/volumes/69/wr/mm6917a1.htm"
+  ]
+ },
+ {
+  "pathogen_code": "YERSINIA_ENTEROCOLITICA",
+  "name_cn": "小肠结肠炎耶尔森菌病",
+  "name_en": "Yersinia enterocolitica infection",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/mmwr/volumes/69/wr/mm6917a1.htm"
+  ]
+ },
+ {
+  "pathogen_code": "CRYPTOSPORIDIOSIS",
+  "name_cn": "隐孢子虫病",
+  "name_en": "Cryptosporidiosis",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/parasites/listing/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "GIARDIASIS",
+  "name_cn": "贾第虫病",
+  "name_en": "Giardiasis",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/parasites/listing/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "CYCLOSPORIASIS",
+  "name_cn": "环孢子虫病",
+  "name_en": "Cyclosporiasis",
+  "aliases": [],
+  "category": "食源、水源与肠道",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/parasites/listing/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "GENITAL_CHLAMYDIA_TRACHOMATIS",
+  "name_cn": "生殖道沙眼衣原体感染",
+  "name_en": "Genital Chlamydia trachomatis infection",
+  "aliases": [],
+  "category": "性传播",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-(stis"
+  ]
+ },
+ {
+  "pathogen_code": "GENITAL_HERPES",
+  "name_cn": "生殖器疱疹",
+  "name_en": "Genital herpes",
+  "aliases": [],
+  "category": "性传播",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-(stis"
+  ]
+ },
+ {
+  "pathogen_code": "TRICHOMONIASIS",
+  "name_cn": "阴道毛滴虫病",
+  "name_en": "Trichomoniasis",
+  "aliases": [],
+  "category": "性传播",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/sexually-transmitted-infections-(stis"
+  ]
+ },
+ {
+  "pathogen_code": "CHANCROID",
+  "name_cn": "软下疳",
+  "name_en": "Chancroid",
+  "aliases": [],
+  "category": "性传播",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.amboss.com/us/knowledge/sexually-transmitted-infections"
+  ]
+ },
+ {
+  "pathogen_code": "LYMPHOGRANULOMA_VENEREUM",
+  "name_cn": "性病淋巴肉芽肿",
+  "name_en": "Lymphogranuloma venereum",
+  "aliases": [],
+  "category": "性传播",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.amboss.com/us/knowledge/sexually-transmitted-infections"
+  ]
+ },
+ {
+  "pathogen_code": "GRANULOMA_INGUINALE",
+  "name_cn": "腹股沟肉芽肿",
+  "name_en": "Granuloma inguinale",
+  "aliases": [],
+  "category": "性传播",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.amboss.com/us/knowledge/sexually-transmitted-infections"
+  ]
+ },
+ {
+  "pathogen_code": "MYCOPLASMA_GENITALIUM",
+  "name_cn": "生殖支原体感染",
+  "name_en": "Mycoplasma genitalium infection",
+  "aliases": [],
+  "category": "性传播",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.amboss.com/us/knowledge/sexually-transmitted-infections"
+  ]
+ },
+ {
+  "pathogen_code": "ASCARIASIS",
+  "name_cn": "蛔虫病",
+  "name_en": "Ascariasis",
+  "aliases": [],
+  "category": "寄生虫",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/europe/news-room/fact-sheets/item/soil-transmitted-helminths"
+  ]
+ },
+ {
+  "pathogen_code": "HOOKWORM",
+  "name_cn": "钩虫病",
+  "name_en": "Hookworm disease",
+  "aliases": [],
+  "category": "寄生虫",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/europe/news-room/fact-sheets/item/soil-transmitted-helminths"
+  ]
+ },
+ {
+  "pathogen_code": "TRICHURIASIS",
+  "name_cn": "鞭虫病",
+  "name_en": "Trichuriasis",
+  "aliases": [],
+  "category": "寄生虫",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/europe/news-room/fact-sheets/item/soil-transmitted-helminths"
+  ]
+ },
+ {
+  "pathogen_code": "ENTEROBIASIS",
+  "name_cn": "蛲虫病",
+  "name_en": "Enterobiasis",
+  "aliases": [],
+  "category": "寄生虫",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/parasites/listing/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "FASCIOLOPSIASIS",
+  "name_cn": "姜片虫病",
+  "name_en": "Fasciolopsiasis",
+  "aliases": [],
+  "category": "寄生虫",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/parasites/listing/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "ANISAKIASIS",
+  "name_cn": "异尖线虫病",
+  "name_en": "Anisakiasis",
+  "aliases": [],
+  "category": "寄生虫",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/parasites/listing/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "CANDIDIASIS",
+  "name_cn": "念珠菌病",
+  "name_en": "Candidiasis",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/types-of-fungal-diseases.html"
+  ]
+ },
+ {
+  "pathogen_code": "CANDIDA_AURIS",
+  "name_cn": "耳念珠菌感染",
+  "name_en": "Candida auris infection",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/types-of-fungal-diseases.html"
+  ]
+ },
+ {
+  "pathogen_code": "INVASIVE_ASPERGILLOSIS",
+  "name_cn": "侵袭性曲霉病",
+  "name_en": "Invasive aspergillosis",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/types-of-fungal-diseases.html"
+  ]
+ },
+ {
+  "pathogen_code": "CRYPTOCOCCOSIS",
+  "name_cn": "隐球菌病",
+  "name_en": "Cryptococcosis",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/types-of-fungal-diseases.html"
+  ]
+ },
+ {
+  "pathogen_code": "MUCORMYCOSIS",
+  "name_cn": "毛霉病",
+  "name_en": "Mucormycosis",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/types-of-fungal-diseases.html"
+  ]
+ },
+ {
+  "pathogen_code": "HISTOPLASMOSIS",
+  "name_cn": "组织胞浆菌病",
+  "name_en": "Histoplasmosis",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/"
+  ]
+ },
+ {
+  "pathogen_code": "COCCIDIOIDOMYCOSIS",
+  "name_cn": "球孢子菌病",
+  "name_en": "Coccidioidomycosis",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/"
+  ]
+ },
+ {
+  "pathogen_code": "BLASTOMYCOSIS",
+  "name_cn": "芽生菌病",
+  "name_en": "Blastomycosis",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/types-of-fungal-diseases.html"
+  ]
+ },
+ {
+  "pathogen_code": "PARACOCCIDIOIDOMYCOSIS",
+  "name_cn": "副球孢子菌病",
+  "name_en": "Paracoccidioidomycosis",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901396/"
+  ]
+ },
+ {
+  "pathogen_code": "SPOROTRICHOSIS",
+  "name_cn": "孢子丝菌病",
+  "name_en": "Sporotrichosis",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/types-of-fungal-diseases.html"
+  ]
+ },
+ {
+  "pathogen_code": "DERMATOPHYTOSIS",
+  "name_cn": "皮肤癣菌病",
+  "name_en": "Dermatophytosis",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/"
+  ]
+ },
+ {
+  "pathogen_code": "PNEUMOCYSTIS_PNEUMONIA",
+  "name_cn": "肺孢子菌肺炎",
+  "name_en": "Pneumocystis pneumonia",
+  "aliases": [],
+  "category": "真菌",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/fungal/about/"
+  ]
+ },
+ {
+  "pathogen_code": "VIBRIO_FLUVIALIS",
+  "name_cn": "河弧菌感染",
+  "name_en": "Vibrio fluvialis infection",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类（其他感染性腹泻病）",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC2996184/"
+  ]
+ },
+ {
+  "pathogen_code": "PLESIOMONAS_SHIGELLOIDES",
+  "name_cn": "类志贺邻单胞菌感染",
+  "name_en": "Plesiomonas shigelloides infection",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类（其他感染性腹泻病）",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.phac-aspc.gc.ca/lab-bio/res/psds-ftss/plesiomonas-shigelloides-eng.php"
+  ]
+ },
+ {
+  "pathogen_code": "HERPANGINA",
+  "name_cn": "疱疹性咽峡炎",
+  "name_en": "Herpangina",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定（与丙类手足口病同源不同病）",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://cdcp.gd.gov.cn/jkjy/jkzt/crbyfykz/crbkpyd/content/post_3438508.html"
+  ]
+ },
+ {
+  "pathogen_code": "MYCOPLASMA_PNEUMONIAE",
+  "name_cn": "肺炎支原体感染",
+  "name_en": "Mycoplasma pneumoniae infection",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://cdcp.gd.gov.cn/zzzq/jkyw/content/post_4270298.html"
+  ]
+ },
+ {
+  "pathogen_code": "CREUTZFELDT_JAKOB_DISEASE_CJD",
+  "name_cn": "克雅病",
+  "name_en": "Creutzfeldt-Jakob disease, CJD",
+  "aliases": [
+   "朊病毒病",
+   "CJD"
+  ],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定（大陆甲乙丙类均无；有诊断标准WS/T 562—2017）",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "http://www.ecphf.cn/upload/2017-08/20170727150307976.pdf"
+  ]
+ },
+ {
+  "pathogen_code": "VIRAL_MYOCARDITIS",
+  "name_cn": "病毒性心肌炎",
+  "name_en": "Viral myocarditis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://my.clevelandclinic.org/health/diseases/22129-myocarditis"
+  ]
+ },
+ {
+  "pathogen_code": "INFECTIOUS_MONONUCLEOSIS",
+  "name_cn": "传染性单核细胞增多症",
+  "name_en": "Infectious mononucleosis",
+  "aliases": [
+   "EB病毒"
+  ],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://tools.cdc.gov/api/v2/resources/media/127309/content.html"
+  ]
+ },
+ {
+  "pathogen_code": "HUMAN_BOCAVIRUS",
+  "name_cn": "人博卡病毒感染",
+  "name_en": "Human bocavirus infection",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.emedicinehealth.com/bocavirus/article_em.htm"
+  ]
+ },
+ {
+  "pathogen_code": "HERPES_ZOSTER_SHINGLES",
+  "name_cn": "带状疱疹",
+  "name_en": "Herpes zoster / Shingles",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/shingles/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "HTLV_1",
+  "name_cn": "人嗜T淋巴细胞病毒1型感染",
+  "name_en": "Human T-lymphotropic virus type 1, HTLV-1",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/human-t-lymphotropic-virus-type-1"
+  ]
+ },
+ {
+  "pathogen_code": "GROUP_B_STREPTOCOCCUS",
+  "name_cn": "B组链球菌感染",
+  "name_en": "Group B streptococcal infection",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://my.clevelandclinic.org/health/diseases/group-b-strep"
+  ]
+ },
+ {
+  "pathogen_code": "TUNGIASIS",
+  "name_cn": "潜蚤病",
+  "name_en": "Tungiasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/tungiasis"
+  ]
+ },
+ {
+  "pathogen_code": "STRONGYLOIDIASIS",
+  "name_cn": "类圆线虫病",
+  "name_en": "Strongyloidiasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/strongyloides/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "OPISTHORCHIASIS",
+  "name_cn": "后睾吸虫病",
+  "name_en": "Opisthorchiasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/news-room/questions-and-answers/item/neglected-tropical-diseases-opisthorchiasis"
+  ]
+ },
+ {
+  "pathogen_code": "FASCIOLIASIS",
+  "name_cn": "片形吸虫病",
+  "name_en": "Fascioliasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.who.int/docs/default-source/ntds/foodborne-trematode-infections/fascioliasis.pdf?sfvrsn=5efe0daa_4"
+  ]
+ },
+ {
+  "pathogen_code": "ENDEMIC_SYPHILIS_BEJEL",
+  "name_cn": "地方性梅毒",
+  "name_en": "Endemic syphilis / Bejel",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://wwwnc.cdc.gov/eid/article/19/1/12-0756_article"
+  ]
+ },
+ {
+  "pathogen_code": "PINTA",
+  "name_cn": "品他病",
+  "name_en": "Pinta",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://my.clevelandclinic.org/health/diseases/25091-pinta"
+  ]
+ },
+ {
+  "pathogen_code": "ACANTHAMOEBA",
+  "name_cn": "棘阿米巴感染",
+  "name_en": "Acanthamoeba infection",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/freelivingamebic/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "BALAMUTHIA",
+  "name_cn": "巴拉姆希阿米巴感染",
+  "name_en": "Balamuthia infection",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/balamuthia/about/"
+  ]
+ },
+ {
+  "pathogen_code": "NAEGLERIA_FOWLERI",
+  "name_cn": "福氏耐格里阿米巴感染",
+  "name_en": "Naegleria fowleri infection",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/freelivingamebic/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "SAPPINIA_PEDATA_AMEBIC_ENCEPHALITIS",
+  "name_cn": "萨皮尼亚阿米巴感染",
+  "name_en": "Sappinia pedata amebic encephalitis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/freelivingamebic/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "BALANTIDIASIS",
+  "name_cn": "小袋纤毛虫病",
+  "name_en": "Balantidiasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类（其他感染性腹泻病）",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/balantidiasis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "BAYLISASCARIASIS",
+  "name_cn": "贝利蛔线虫病",
+  "name_en": "Baylisascariasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/baylisascariasis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "BLASTOCYSTOSIS",
+  "name_cn": "芽囊原虫感染",
+  "name_en": "Blastocystosis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类（其他感染性腹泻病）",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/blastocystis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "CAPILLARIASIS",
+  "name_cn": "毛细线虫病",
+  "name_en": "Capillariasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/capillaria/about/"
+  ]
+ },
+ {
+  "pathogen_code": "CERCARIAL_DERMATITIS",
+  "name_cn": "尾蚴性皮炎",
+  "name_en": "Cercarial dermatitis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/cercarialDermatitis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "CYSTOISOSPORIASIS",
+  "name_cn": "等孢球虫病",
+  "name_en": "Cystoisosporiasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类（其他感染性腹泻病）",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/cystoisosporiasis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "DIENTAMOEBA_FRAGILIS",
+  "name_cn": "脆弱双核阿米巴感染",
+  "name_en": "Dientamoeba fragilis infection",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "CLASS_C",
+  "statutory_raw": "丙类（其他感染性腹泻病）",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/dientamoeba/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "DIPHYLLOBOTHRIASIS",
+  "name_cn": "裂头绦虫病",
+  "name_en": "Diphyllobothriasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/diphyllobothrium/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "DIPYLIDIUM",
+  "name_cn": "犬复孔绦虫病",
+  "name_en": "Dipylidium infection",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dipylidium/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "DIROFILARIASIS",
+  "name_cn": "恶丝虫病",
+  "name_en": "Dirofilariasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dirofilariasis/about/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "GNATHOSTOMIASIS",
+  "name_cn": "颚口线虫病",
+  "name_en": "Gnathostomiasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/gnathostomiasis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "HETEROPHYIASIS",
+  "name_cn": "异形吸虫病",
+  "name_en": "Heterophyiasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/heterophyiasis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "HYMENOLEPIASIS",
+  "name_cn": "膜壳绦虫病",
+  "name_en": "Hymenolepiasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/hymenolepiasis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "MICROSPORIDIOSIS",
+  "name_cn": "微孢子虫病",
+  "name_en": "Microsporidiosis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/microsporidiosis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "MYIASIS",
+  "name_cn": "蝇蛆病",
+  "name_en": "Myiasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/myiasis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "SARCOCYSTOSIS",
+  "name_cn": "肉孢子虫病",
+  "name_en": "Sarcocystosis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/sarcocystosis/about/"
+  ]
+ },
+ {
+  "pathogen_code": "TOXOCARIASIS",
+  "name_cn": "弓蛔虫病",
+  "name_en": "Toxocariasis",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/dpdx/toxocariasis/index.html"
+  ]
+ },
+ {
+  "pathogen_code": "HEAD_LICE_INFESTATION",
+  "name_cn": "头虱病",
+  "name_en": "Head lice infestation",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/lice/about/head-lice.html"
+  ]
+ },
+ {
+  "pathogen_code": "PUBIC_LICE_INFESTATION",
+  "name_cn": "阴虱病",
+  "name_en": "Pubic lice infestation",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/lice/about/pubic-lice.html"
+  ]
+ },
+ {
+  "pathogen_code": "BODY_LICE_INFESTATION",
+  "name_cn": "体虱病",
+  "name_en": "Body lice infestation",
+  "aliases": [],
+  "category": "本机爬取补漏",
+  "tier": "BRIEF_148",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 1,
+  "qa_enabled": 1,
+  "source_urls": [
+   "https://www.cdc.gov/lice/about/body-lice.html"
+  ]
+ },
+ {
+  "pathogen_code": "SNAKEBITE_ENVENOMING",
+  "name_cn": "蛇咬伤",
+  "name_en": "Snakebite envenoming",
+  "aliases": [],
+  "category": "附录：非经典传染病",
+  "tier": "APPENDIX_4",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 0,
+  "qa_enabled": 0,
+  "source_urls": [
+   "https://www.who.int/health-topics/snakebite"
+  ]
+ },
+ {
+  "pathogen_code": "NOMA",
+  "name_cn": "走马疳",
+  "name_en": "Noma",
+  "aliases": [],
+  "category": "附录：非经典传染病",
+  "tier": "APPENDIX_4",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 0,
+  "qa_enabled": 0,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/noma"
+  ]
+ },
+ {
+  "pathogen_code": "BOTULISM",
+  "name_cn": "肉毒中毒",
+  "name_en": "Botulism",
+  "aliases": [],
+  "category": "附录：非经典传染病",
+  "tier": "APPENDIX_4",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 0,
+  "qa_enabled": 0,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/botulism"
+  ]
+ },
+ {
+  "pathogen_code": "BACTERIAL_VAGINOSIS",
+  "name_cn": "细菌性阴道病",
+  "name_en": "Bacterial vaginosis",
+  "aliases": [],
+  "category": "附录：非经典传染病",
+  "tier": "APPENDIX_4",
+  "statutory_class": "NON_STATUTORY",
+  "statutory_raw": "非法定",
+  "epidemic_status": "ACTIVE",
+  "is_classic_infectious": 0,
+  "qa_enabled": 0,
+  "source_urls": [
+   "https://www.who.int/news-room/fact-sheets/detail/bacterial-vaginosis"
+  ]
+ }
+]
