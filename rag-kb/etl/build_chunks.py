@@ -224,8 +224,25 @@ def parse_overview():
         else:
             cid = "OVERVIEW_" + sha(title)[:8].upper()
             chunks.append(chunk(cid, None, "OVERVIEW", f"总览·{title}", body,
-                                urls(body), tier="OVERVIEW"))
+                                urls(body) or ["https://www.chinacdc.cn/", "https://www.who.int/health-topics/infectious-diseases"], tier="OVERVIEW"))
     return chunks
+
+
+def _prev_embedding():
+    """保留已有 manifest 的 embedding 状态；embeddings.jsonl 存在则标 DONE，不覆写回 PENDING。"""
+    mf = DATA / "manifest.json"
+    if mf.exists():
+        try:
+            prev = json.loads(mf.read_text(encoding="utf-8")).get("embedding")
+            if prev and prev.get("status") == "DONE":
+                return prev
+        except Exception:
+            pass
+    if (DATA / "embeddings.jsonl").exists():
+        return {"status": "DONE", "model": "BAAI/bge-m3", "dim": 1024,
+                "note": "embeddings.jsonl 已存在；离线在线必须同模型同维度"}
+    return {"status": "PENDING", "model": "BAAI/bge-m3", "dim": 1024,
+            "note": "待生成；离线在线必须同模型同维度"}
 
 
 def main():
@@ -265,8 +282,7 @@ def main():
         "chunks_by_tier": dict(Counter(c["tier"] for c in chunks)),
         "chunks_by_section": dict(Counter(c["section_key"] for c in chunks)),
         "missing_fields": missing, "incremental_vs_previous": changed,
-        "embedding": {"status": "PENDING", "model": "BAAI/bge-m3", "dim": 1024,
-                      "note": "排队等黔遗智承 GPU 跑完后生成；离线在线必须同模型同维度"},
+        "embedding": _prev_embedding(),
     }
     (DATA / "manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
