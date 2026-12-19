@@ -79,7 +79,7 @@
               :aria-expanded="expanded[item.id] === true"
               :aria-controls="`knowledge-detail-${item.id}`"
               :aria-label="`${expanded[item.id] ? '收起' : '展开'} ${item.title} 版本详情`"
-              @click="toggleItem(item.id, $event)"
+              @click="toggleItem(item.id)"
             >
               {{ expanded[item.id] ? '收起' : '展开详情' }}
             </button>
