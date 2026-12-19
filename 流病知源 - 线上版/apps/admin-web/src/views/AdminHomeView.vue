@@ -15,7 +15,7 @@
           <p>科普文章版本流转（DRAFT → IN_REVIEW → PUBLISHED）</p>
         </div>
         <div class="weui-cell__ft">
-          <button type="button" class="weui-btn weui-btn_mini weui-btn_primary">进入审核</button>
+          <RouterLink to="/knowledge" class="weui-btn weui-btn_mini weui-btn_primary">进入审核</RouterLink>
         </div>
       </div>
     </section>
@@ -24,6 +24,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { RouterLink } from 'vue-router';
 import type { components } from '@liubing/contracts';
 
 type QueueItem = components['schemas']['AdminDynamicQueueItem'];
