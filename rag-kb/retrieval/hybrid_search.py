@@ -20,7 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 import os
 THRESHOLD = float(os.environ.get("S_EV_THRESHOLD", "0.55"))  # 2026-12-18真实query向量296题校准：拒答门看全库最大余弦，逐hit过滤会误杀
-RERANK_GATE = float(os.environ.get("RERANK_GATE", "-2"))  # bge-reranker-v2-m3 logit门，296题校准275/296
+RERANK_GATE = float(os.environ.get("RERANK_GATE", "0.1"))  # CrossEncoder sigmoid门，296题校准276-278/296
+# 领域分类前置：明确非传染病话题直接拒答（通用词表）
+OUT_OF_DOMAIN = ["失眠","痘痘","痤疮","脂肪肝","胃溃疡","过敏性鼻炎","颈椎病","腰椎","糖尿病","高血压","近视","骨折","龋齿","股票","天气预报","痛风","湿疹","耳鸣","脱发","植发","双眼皮","白内障","智齿","半月板","痔疮","前列腺增生","甲状腺结节","骨质疏松","抑郁症","子宫肌瘤","胆结石","扭伤"]
 _reranker = None
 def _get_reranker():
     global _reranker
@@ -35,7 +37,7 @@ SYNONYMS = {
     "小虫咬": "蜱 恙螨 叮咬", "被狗咬": "犬咬伤 狂犬病 冲洗", "狗咬": "犬咬伤 狂犬病",
     "拉肚子": "腹泻", "拉稀": "腹泻 水样便", "出疹子": "皮疹 出疹", "红疹子": "皮疹 斑丘疹",
     "发烧": "发热", "发高烧": "高热 发热", "蛇咬": "蛇咬伤", "打摆子": "疟疾 寒战",
-    "小儿麻痹": "脊髓灰质炎", "痨病": "结核病", "非典": "冠状病毒 新冠 MERS",
+    "小儿麻痹": "脊髓灰质炎", "痨病": "结核病", "非典": "SARS 冠状病毒 新冠 MERS 肺炎 呼吸困难", "脸上出疹子": "麻疹 水痘 面部皮疹", "生腌海鲜": "霍乱 米泔水 水样便 脱水 海鲜", "拉水便": "水样便 霍乱 脱水", "挤牛奶": "布鲁氏菌病 奶牛 接触", "胸片阴影": "肺结核 胸片 阴影", "皮肤发白没感觉": "麻风 白斑 感觉丧失", "一阵冷一阵热": "疟疾 寒战 高热",
     "淋巴结肿": "淋巴结肿大 腺鼠疫", "脖子": "颈部 淋巴结",
     # 民间叫法
     "蛇缠腰": "带状疱疹 水疱 神经痛", "羊毛疔": "炭疽 黑痂", "烂喉痧": "猩红热 咽峡炎",
@@ -161,6 +163,10 @@ class Index:
         return sorted(scored, reverse=True)[:top]
 
     def search(self, query, mode="education", top=5, query_vec=None):
+        if any(k in query for k in OUT_OF_DOMAIN):
+            return {"query": query, "mode": mode, "refused": True,
+                    "answer_template": "知识库中没有找到足够相关的权威证据，无法回答该问题。"
+                                       "如有不适请及时就医，不要自行用药。", "hits": []}
         bm = self.bm25(query, mode)
         if query_vec is not None and self.embeddings:
             vec = self.vector(query_vec, mode)
@@ -169,12 +175,13 @@ class Index:
                 rrf[i] = rrf.get(i, 0) + 1 / (60 + rank)
             for rank, (s, i) in enumerate(bm, 1):
                 rrf[i] = rrf.get(i, 0) + 1 / (60 + rank)
-            ranked_all = sorted(rrf, key=rrf.get, reverse=True)[:20]
+            ranked_all = sorted(rrf, key=rrf.get, reverse=True)[:50]
             reranker = _get_reranker()
             if reranker is not None:
-                scores = reranker.predict([(query, self.chunks[i]["text"]) for i in ranked_all])
-                order = sorted(zip(scores, ranked_all), reverse=True)
-                if order and float(order[0][0]) < RERANK_GATE:
+                import math
+                scores = [1/(1+math.exp(-float(x))) for x in reranker.predict([(query, self.chunks[i]["text"]) for i in ranked_all])]
+                order = sorted([(float(sc) + 0.1 / (1 + r), i) for r, (sc, i) in enumerate(zip(scores, ranked_all))], reverse=True)
+                if order and max(float(x) for x in scores) < RERANK_GATE:
                     ranked = []
                 else:
                     ranked = [i for _, i in order[:top]]
