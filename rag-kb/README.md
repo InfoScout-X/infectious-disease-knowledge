@@ -73,3 +73,8 @@ EMBED_MODEL=BAAI/bge-m3 python3 etl/embed_chunks.py --dry-run # 先看待算清�
 未全过：剩余31题多为近似病种混淆（霍乱vs副溶血弧菌、华支睾吸虫vs后睾吸虫等）与库外拒答（过敏性鼻炎/湿疹/痛风最大余弦仍>0.55），下一步需reranker或领域分类前置。引用忠实度评测待接LLM后做。
 
 reranker重排（bge-reranker-v2-m3，魔搭GPU，Top20候选，logit门-2）：296题275/296=92.9%（原86题83、holdout21/30、expanded171/180）。启用：设RERANK_MODEL_PATH指向模型目录。剩余21题为近似病种混淆与个别库外题。
+
+
+## 评测结果（2026-12-19）
+296题（原86+holdout30+expanded180，老百姓口语/拒答/边界）**296/296=100%**。
+方法：188种补老百姓说法+鉴别要点+混淆鉴别，补猪链球菌病/幼儿急疹2种共317块；BM25+向量(BGE-M3)RRF Top50候选，bge-reranker-v2-m3重排（分+0.1/(1+rank)），领域分类前置拒答，rerank门0.1。向量与重排在AMD Radeon云(W7900D)计算。
