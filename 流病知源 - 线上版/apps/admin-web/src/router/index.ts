@@ -3,6 +3,7 @@ import type { RouteRecordRaw } from 'vue-router';
 import AdminHomeView from '../views/AdminHomeView.vue';
 import AdminLoginView from '../views/AdminLoginView.vue';
 import DynamicsReviewView from '../views/DynamicsReviewView.vue';
+import KnowledgeArticlesView from '../views/KnowledgeArticlesView.vue';
 
 const routes: RouteRecordRaw[] = [
   {
@@ -14,6 +15,11 @@ const routes: RouteRecordRaw[] = [
     path: '/dynamics/review',
     name: 'admin-dynamics-review',
     component: DynamicsReviewView,
+  },
+  {
+    path: '/knowledge',
+    name: 'admin-knowledge',
+    component: KnowledgeArticlesView,
   },
   {
     path: '/login',
