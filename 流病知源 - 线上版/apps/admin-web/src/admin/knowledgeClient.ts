@@ -11,6 +11,7 @@ type AdminUpdateDraftRequest = components['schemas']['AdminUpdateDraftRequest'];
 type AdminKnowledgeTransitionRequest = components['schemas']['AdminKnowledgeTransitionRequest'];
 type AdminKnowledgeTransitionResponse = components['schemas']['AdminKnowledgeTransitionResponse'];
 type AdminCreateArticleRequest = components['schemas']['AdminCreateArticleRequest'];
+type AdminCreateArticleResponse = components['schemas']['AdminCreateArticleResponse'];
 
 type ArticleState = AdminKnowledgeVersionDetail['state'];
 type TransitionAction = AdminKnowledgeTransitionRequest['action'];
@@ -113,6 +114,11 @@ export function createArticlePath(): string {
   return ARTICLES_PATH;
 }
 
+/** POST /admin/knowledge/articles/{articleId}/versions creates a new draft version. */
+export function createVersionPath(articleId: string): string {
+  return `${ARTICLES_PATH}/${encodeURIComponent(requireArticleId(articleId))}/versions`;
+}
+
 /** Path for one article version. */
 export function versionPath(articleId: string, version: number): string {
   const id = encodeURIComponent(requireArticleId(articleId));
@@ -198,14 +204,23 @@ export async function listKnowledgeArticles(
   );
 }
 
-export async function createArticle<T = unknown>(
+export async function createArticle(
   diseaseCode: string,
   fetchImpl?: typeof fetch,
-): Promise<T> {
-  return adminFetch<T>(createArticlePath(), {
+): Promise<AdminCreateArticleResponse> {
+  return adminFetch<AdminCreateArticleResponse>(createArticlePath(), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(buildCreateArticleBody(diseaseCode)),
+  }, fetchImpl);
+}
+
+export async function createKnowledgeVersion(
+  articleId: string,
+  fetchImpl?: typeof fetch,
+): Promise<AdminKnowledgeVersionDetail> {
+  return adminFetch<AdminKnowledgeVersionDetail>(createVersionPath(articleId), {
+    method: 'POST',
   }, fetchImpl);
 }
 
@@ -251,4 +266,5 @@ export type {
   AdminKnowledgeTransitionRequest,
   AdminKnowledgeTransitionResponse,
   AdminCreateArticleRequest,
+  AdminCreateArticleResponse,
 };
