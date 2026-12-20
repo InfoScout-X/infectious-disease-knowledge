@@ -12,9 +12,18 @@
           </p>
         </div>
         <div class="weui-cell__ft">
+          <button
+            v-if="canCreateNewVersion"
+            type="button"
+            class="weui-btn weui-btn_mini weui-btn_primary"
+            aria-label="新建草稿版本"
+            :disabled="creatingVersion"
+            @click="createNewVersion"
+          >{{ creatingVersion ? '创建中…' : '新建草稿版本' }}</button>
           <button type="button" class="weui-btn weui-btn_mini weui-btn_default" aria-label="返回文章列表" @click="goBack()">返回列表</button>
         </div>
       </div>
+      <p v-if="versionError" class="kv-error" role="alert">{{ versionError }}</p>
       <div v-if="detail" class="weui-cell kv-summary">
         <div class="weui-cell__bd">
           <p>articleId：{{ detail.articleId }}</p>
@@ -355,6 +364,28 @@ export function isEditableState(state: VersionState): boolean {
   return state === 'DRAFT' || state === 'IN_REVIEW';
 }
 
+/** Terminal states allow creating a new draft version from the published copy. */
+export function isTerminalState(state: VersionState): boolean {
+  return state === 'PUBLISHED' || state === 'SUPERSEDED' || state === 'WITHDRAWN';
+}
+
+/**
+ * Classified failure message for creating a new draft version; never changes
+ * the currently loaded detail. 409 INVALID_STATE_TRANSITION means a draft
+ * already exists.
+ */
+export function createVersionErrorMessage(status: number, code: string, fallback: string): string {
+  if (isConflict(status) && code === 'INVALID_STATE_TRANSITION') {
+    return '该文章已存在未发布草稿，请先处理现有草稿后再新建版本，本地状态未改变。';
+  }
+  if (isConflict(status)) return '版本冲突：内容已被他人更新，请重新加载后再试，本地状态未改变。';
+  if (isForbidden(status)) return '无权限新建草稿版本，本地状态未改变。';
+  if (isNotFound(status)) return '文章不存在或已被删除，本地状态未改变。';
+  if (isBadRequest(status)) return `请求无效（400）：${fallback} 本地状态未改变。`;
+  if (isAuthError(status)) return '登录状态已失效，请重新登录后再试，本地状态未改变。';
+  return fallback;
+}
+
 /** Explicitly marks a null/absent published version as "无线上版本". */
 export function publishedVersionLabel(publishedVersion: number | null | undefined): string {
   return publishedVersion === null || publishedVersion === undefined
@@ -435,6 +466,7 @@ import { useRoute, useRouter } from 'vue-router';
 import {
   buildTransitionPayload,
   buildUpdateDraftPayload,
+  createKnowledgeVersion,
   getArticleVersion,
   saveArticleDraft,
   transitionArticleVersion,
@@ -461,6 +493,8 @@ const changeNote = ref('');
 const draftSections = ref<ArticleSection[]>([]);
 const saving = ref(false);
 const saveError = ref('');
+const creatingVersion = ref(false);
+const versionError = ref('');
 const expanded = ref<Record<string, boolean>>({});
 
 const panelOpen = ref(false);
@@ -487,6 +521,10 @@ const displayTimeline = computed<TimelineEvent[]>(() => {
   return current ? sortTimeline(current.content.timeline) : [];
 });
 const publishedLabel = computed(() => publishedVersionLabel(detail.value?.publishedVersion));
+const canCreateNewVersion = computed(() => {
+  const current = detail.value;
+  return current !== null && isTerminalState(current.state);
+});
 const pendingRiskLabel = computed(() => (isHighRiskAction(pendingAction.value) ? '高风险动作' : '常规动作'));
 const pendingImpact = computed(() => {
   const action = pendingAction.value;
@@ -580,6 +618,33 @@ async function saveDraft(): Promise<void> {
     }
   } finally {
     saving.value = false;
+  }
+}
+
+async function createNewVersion(): Promise<void> {
+  const current = detail.value;
+  if (!current || creatingVersion.value || !isTerminalState(current.state)) return;
+  versionError.value = '';
+  creatingVersion.value = true;
+  try {
+    const created = await createKnowledgeVersion(current.articleId);
+    // The server returns the new DRAFT version detail; navigate to its editor
+    // route. Nothing is cached and no authorization is pre-checked.
+    await router.push(`/knowledge/${encodeURIComponent(created.articleId)}/versions/${created.version}`);
+  } catch (error: unknown) {
+    const err = error as { status?: number; code?: string; message?: string };
+    const status = err.status ?? 0;
+    // Failure keeps the currently loaded detail unchanged.
+    versionError.value = createVersionErrorMessage(
+      status,
+      err.code ?? '',
+      err.message ?? '新建草稿版本失败，请稍后重试。',
+    );
+    if (isAuthError(status)) {
+      await router.replace('/login');
+    }
+  } finally {
+    creatingVersion.value = false;
   }
 }
 

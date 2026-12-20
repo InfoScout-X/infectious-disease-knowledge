@@ -59,6 +59,35 @@
       </div>
     </form>
 
+    <!-- 第二横区：新建文章入口（疾病编码 maxlength=64、aria-label、错误条、提交中禁用） -->
+    <form class="weui-cells weui-cells_form knowledge-create" aria-label="新建文章" @submit.prevent="submitCreateArticle">
+      <div class="weui-cell">
+        <div class="weui-cell__hd"><label class="weui-label" for="knowledge-create-disease">疾病编码</label></div>
+        <div class="weui-cell__bd">
+          <input
+            id="knowledge-create-disease"
+            v-model="createDiseaseCode"
+            class="weui-input"
+            name="diseaseCode"
+            type="text"
+            maxlength="64"
+            aria-label="新建文章疾病编码"
+            placeholder="如 DENGUE"
+            :disabled="creating"
+          />
+        </div>
+        <div class="weui-cell__ft">
+          <button
+            type="submit"
+            class="weui-btn weui-btn_mini weui-btn_primary"
+            aria-label="新建文章"
+            :disabled="creating"
+          >{{ creating ? '创建中…' : '新建文章' }}</button>
+        </div>
+      </div>
+      <p v-if="createError" class="knowledge-error" role="alert">{{ createError }}</p>
+    </form>
+
     <!-- 左侧纵轴：每项可展开，仅显示条目自带公开元数据 -->
     <section class="knowledge-list" aria-label="文章版本条目">
       <article
@@ -158,6 +187,36 @@ export function isInvalidCursor(status: number, code: string): boolean {
   return status === 400 && code === 'PAGINATION_CURSOR_INVALID';
 }
 
+/** True only for an existing article container conflict (409 ARTICLE_ALREADY_EXISTS). */
+export function isArticleExistsConflict(status: number, code: string): boolean {
+  return status === 409 && code === 'ARTICLE_ALREADY_EXISTS';
+}
+
+/** True only for a missing article/disease entry (404). */
+export function isCreateNotFound(status: number): boolean {
+  return status === 404;
+}
+
+/**
+ * Classified failure message for creating an article; never changes local state.
+ * 409 ARTICLE_ALREADY_EXISTS gets a dedicated message, 400/401/403/404 are classified.
+ */
+export function createErrorMessage(status: number, code: string, fallback: string): string {
+  if (isArticleExistsConflict(status, code)) {
+    return '该疾病文章已存在，请直接在列表中查看或新建草稿版本。';
+  }
+  if (isAuthError(status)) return '登录状态已失效，请重新登录后再试。';
+  if (isForbidden(status)) return '无权限创建文章，请联系管理员。';
+  if (isCreateNotFound(status)) return '疾病目录中不存在该疾病编码。';
+  if (status === 400) return `请求无效（400）：${fallback}`;
+  return fallback;
+}
+
+/** Editor route for a newly created article's v1 draft. */
+export function draftVersionRoute(articleId: string, draftVersion: number): string {
+  return `/knowledge/${encodeURIComponent(articleId)}/versions/${draftVersion}`;
+}
+
 /** Clamps any requested page size into 1..MAX_LIMIT; the default is DEFAULT_LIMIT. */
 export function normalizeLimit(value: unknown): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) return DEFAULT_LIMIT;
@@ -224,7 +283,7 @@ export function publicMetadata(item: ArticleSummary): ArticleSummary {
 <script setup lang="ts">
 import { computed, onActivated, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import { listKnowledgeArticles } from '../admin/knowledgeClient';
+import { buildCreateArticleBody, createArticle, listKnowledgeArticles } from '../admin/knowledgeClient';
 
 const router = useRouter();
 const diseaseInput = ref('');
@@ -240,6 +299,9 @@ const expanded = ref<Record<string, boolean>>({});
 const loading = ref(false);
 const pageError = ref('');
 const blockingCode = ref('');
+const createDiseaseCode = ref('');
+const creating = ref(false);
+const createError = ref('');
 
 const hasNext = computed(() => nextCursor.value !== null);
 const hasPrev = computed(() => pageIndex.value > 0);
@@ -336,6 +398,40 @@ async function loadList(reset: boolean): Promise<void> {
     nextCursor.value = null;
   } finally {
     loading.value = false;
+  }
+}
+
+async function submitCreateArticle(): Promise<void> {
+  if (creating.value) return;
+  createError.value = '';
+  let diseaseCode: string;
+  try {
+    // Validate with the step-1 body builder before any network request.
+    diseaseCode = buildCreateArticleBody(createDiseaseCode.value).diseaseCode;
+  } catch (error: unknown) {
+    createError.value = (error as Error).message;
+    return;
+  }
+  creating.value = true;
+  try {
+    const created = await createArticle(diseaseCode);
+    // 201 returns the new article container and its v1 draft version.
+    await router.push(draftVersionRoute(created.articleId, created.draftVersion));
+  } catch (error: unknown) {
+    const err = error as { status?: number; code?: string; message?: string };
+    const status = err.status ?? 0;
+    createError.value = createErrorMessage(
+      status,
+      err.code ?? '',
+      err.message ?? '创建文章失败，请稍后重试。',
+    );
+    if (isAuthError(status)) {
+      // adminFetch already cleared the stale token; credentials are re-entered
+      // at runtime on the login form, never stored in code or logs.
+      await router.replace('/login');
+    }
+  } finally {
+    creating.value = false;
   }
 }
 
