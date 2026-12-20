@@ -21,6 +21,12 @@
           <RouterLink to="/dynamics/review" class="weui-btn weui-btn_mini weui-btn_primary">待审动态</RouterLink>
         </div>
       </div>
+      <div class="weui-cell">
+        <div class="weui-cell__bd">
+          <RouterLink to="/sources/runs" class="weui-btn weui-btn_mini weui-btn_primary">手动采集</RouterLink>
+        </div>
+        <div class="weui-cell__ft">步骤 3 · 官方源</div>
+      </div>
     </section>
   </main>
 </template>
