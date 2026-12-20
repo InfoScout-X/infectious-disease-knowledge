@@ -5,6 +5,7 @@ import AdminLoginView from '../views/AdminLoginView.vue';
 import DynamicsReviewView from '../views/DynamicsReviewView.vue';
 import KnowledgeArticlesView from '../views/KnowledgeArticlesView.vue';
 import KnowledgeVersionView from '../views/KnowledgeVersionView.vue';
+import SourceRunsView from '../views/SourceRunsView.vue';
 
 const routes: RouteRecordRaw[] = [
   {
@@ -26,6 +27,11 @@ const routes: RouteRecordRaw[] = [
     path: '/knowledge/:articleId/versions/:version',
     name: 'admin-knowledge-version',
     component: KnowledgeVersionView,
+  },
+  {
+    path: '/sources/runs',
+    name: 'admin-source-runs',
+    component: SourceRunsView,
   },
   {
     path: '/login',
