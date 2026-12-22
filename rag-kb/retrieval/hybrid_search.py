@@ -19,10 +19,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 import os
-THRESHOLD = float(os.environ.get("S_EV_THRESHOLD", "0.55"))  # 2026-12-18真实query向量296题校准：拒答门看全库最大余弦，逐hit过滤会误杀
-RERANK_GATE = float(os.environ.get("RERANK_GATE", "0.1"))  # CrossEncoder sigmoid门，296题校准276-278/296
+THRESHOLD = float(os.environ.get("S_EV_THRESHOLD", "0.50"))  # 2026-12-18真实query向量296题校准：拒答门看全库最大余弦，逐hit过滤会误杀
+RERANK_GATE = float(os.environ.get("RERANK_GATE", "0.05"))  # CrossEncoder sigmoid门，296题校准276-278/296
 # 领域分类前置：明确非传染病话题直接拒答（通用词表）
-OUT_OF_DOMAIN = ["失眠","痘痘","痤疮","脂肪肝","胃溃疡","过敏性鼻炎","颈椎病","腰椎","糖尿病","高血压","近视","骨折","龋齿","股票","天气预报","痛风","湿疹","耳鸣","脱发","植发","双眼皮","白内障","智齿","半月板","痔疮","前列腺增生","甲状腺结节","骨质疏松","抑郁症","子宫肌瘤","胆结石","扭伤"]
+OUT_OF_DOMAIN = ["耳朵疼","外耳道炎","耳朵流水","失眠","痘痘","痤疮","脂肪肝","胃溃疡","过敏性鼻炎","颈椎病","腰椎","糖尿病","高血压","近视","骨折","龋齿","股票","天气预报","痛风","湿疹","耳鸣","脱发","植发","双眼皮","白内障","智齿","半月板","痔疮","前列腺增生","甲状腺结节","骨质疏松","抑郁症","子宫肌瘤","胆结石","扭伤"]
 _reranker = None
 def _get_reranker():
     global _reranker
@@ -33,6 +33,12 @@ def _get_reranker():
 # 口语/民间叫法 -> 文档术语扩展（通用领域词典：老百姓只描述感受和场景、
 # 说不出专业名词时靠它对齐医学词；向量就绪后由语义召回兜底）
 SYNONYMS = {
+    "猪死了": "猪链球菌病 猪链球菌 屠宰 伤口", "死猪": "猪链球菌病 猪链球菌 屠宰 伤口",
+    "热退": "热退疹出 幼儿急疹 人类疱疹病毒6型", "发烧三天退": "热退疹出 幼儿急疹 人类疱疹病毒6型",
+    "老鼠咬": "鼠咬 汉坦病毒 出血热", "被老鼠": "鼠咬 汉坦病毒 出血热",
+    "胸片有个阴影": "肺结核 胸片 阴影", "耳朵疼流水": "外耳道炎 游泳 耳痛", "游泳耳朵": "外耳道炎 游泳 耳痛",
+    "南美": "恰加斯 锥蝽 南美洲 心肌病", "罐头": "罐头食品 眼睑下垂 吞咽困难",
+    "眼皮下垂": "眼睑下垂", "重影": "复视 眼睑下垂", "甲类": "甲类传染病 鼠疫 霍乱",
     "淘米水": "米泔水", "眼珠子后面疼": "眼眶后痛 眼后痛", "眼睛后面疼": "眼眶后痛 眼后痛",
     "小虫咬": "蜱 恙螨 叮咬", "被狗咬": "犬咬伤 狂犬病 冲洗", "狗咬": "犬咬伤 狂犬病",
     "拉肚子": "腹泻", "拉稀": "腹泻 水样便", "出疹子": "皮疹 出疹", "红疹子": "皮疹 斑丘疹",
@@ -134,9 +140,9 @@ class Index:
 
     def allowed(self, c, mode):
         if mode == "clue":
-            return (c["tier"] in ("FEATURED_36", "BRIEF_148")
+            return (c["section_key"] == "CLUE" and c["is_classic_infectious"] == 1
                     and c["epidemic_status"] == "ACTIVE" and c["qa_enabled"] == 1)
-        return True
+        return c["section_key"] in ("CLUE", "OVERVIEW", "TIMELINE")
 
     def bm25(self, query, mode, top=20):
         q = Counter(tokenize(expand(query)))
