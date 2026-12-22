@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "2.0.0",
  "generated_from": "infectious-disease-knowledge/",
  "source_hashes": {
   "01-总览.md": "a63a3f21fa3881f20fdc84ba4c20d03cd7c5bd05fc9a7840d2cc0a4980381c28",
@@ -17,37 +17,41 @@
   "matched": 188,
   "match_rate": 1.0
  },
- "chunk_count": 315,
+ "chunk_count": 809,
  "chunks_by_tier": {
-  "FEATURED_36": 108,
-  "BRIEF_148": 148,
-  "APPENDIX_4": 4,
+  "呼吸道传播": 141,
+  "肠道传播": 116,
+  "虫媒传播": 124,
+  "接触与动物源传播": 93,
+  "性传播与血液传播": 72,
+  "寄生虫病": 140,
+  "真菌病": 48,
+  "其他与附录": 20,
   "TIMELINE": 47,
   "OVERVIEW": 8
  },
  "chunks_by_section": {
-  "ORIGIN": 36,
-  "CLINICAL": 36,
-  "EVENTS": 36,
-  "BRIEF_CARD": 152,
+  "ORIGIN": 188,
+  "CLINICAL": 188,
+  "EVENTS": 188,
   "TIMELINE": 47,
-  "OVERVIEW": 8
+  "OVERVIEW": 8,
+  "CLUE": 190
  },
  "missing_fields": [],
- "incremental_vs_previous": {
-  "added": [],
-  "changed": [],
-  "removed": [],
-  "unchanged": 315
- },
  "embedding": {
   "status": "DONE",
   "model": "BAAI/bge-m3",
   "dim": 1024,
-  "rows": 315,
-  "generated": "2026-12-18",
-  "generated_on": "ModelScope GPU 24G (BOSS批准)",
+  "rows": 809,
+  "generated": "2026-12-22",
+  "generated_on": "ModelScope GPU 24G",
   "norm": "L2≈1",
   "note": "离线在线必须同模型同维度，换模型全量重算"
+ },
+ "eval": {
+  "set": 296,
+  "score": "296/296",
+  "date": "2026-12-22"
  }
 }
