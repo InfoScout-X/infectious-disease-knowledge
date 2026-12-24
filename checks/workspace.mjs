@@ -9,6 +9,27 @@ const json=p=>JSON.parse(read(p))
 const run=(cmd,...args)=>execFileSync(cmd,args,{stdio:'inherit'})
 const dirs=apps.map(name=>'apps/'+name)
 const files=dir=>readdirSync(dir,{recursive:true,withFileTypes:true}).filter(f=>f.isFile()).map(f=>f.parentPath.replaceAll('\\','/')+'/'+f.name)
+// The same package scripts run locally with frozen offline inputs and in CI.
+function packages(fullBuild){
+  const packageRunner=process.env.DUTY_PNPM_BIN||'pnpm'
+  const script=(dir,key,...args)=>{
+    if(json(dir+'/package.json').scripts?.[key])run(packageRunner,'--dir',dir,'run',key,...args)
+  }
+  for(const key of ['contracts:validate','contracts:generate'])script('.',key)
+  for(const dir of dirs){
+    const s=json(dir+'/package.json').scripts
+    const build=s?.['build:mp-weixin']?'build:mp-weixin':'build'
+    assert(s?.typecheck&&s[build],dir+' requires typecheck and build')
+    script(dir,'sync:weui')
+    script(dir,'typecheck')
+    if(s['test:unit'])script(dir,'test:unit',...(/vitest/.test(s['test:unit'])?['--run']:[]))
+    else script(dir,'test')
+    if(fullBuild){
+      script(dir,build)
+      script(dir,'check:weui')
+    }
+  }
+}
 const task=process.argv[2]
 if(task==='syntax'){
   for(const dir of dirs)for(const p of files(dir+'/src')){
@@ -29,6 +50,12 @@ if(task==='syntax'){
 }else if(task==='test'){
   for(const dir of dirs){
     if(existsSync(dir+'/scripts/check-weui.mjs'))run(process.execPath,dir+'/scripts/check-weui.mjs')
+    const scripts=json(dir+'/package.json').scripts??{}
+    // Package runners need the CI install. Standalone Node tests run in both gates.
+    if(!scripts['test:unit']&&!scripts.test&&existsSync(dir+'/tests')){
+      const tests=files(dir+'/tests').filter(p=>/\.test\.[cm]?js$/.test(p)).sort()
+      if(tests.length)run(process.execPath,'--test',...tests)
+    }
     const src=dir+'/src/'
     if(existsSync(src+'pages.json')){
       const pages=json(src+'pages.json').pages
@@ -55,6 +82,21 @@ if(task==='syntax'){
       return v
     })
   }
+  const store=process.env.DUTY_PNPM_STORE
+  if(store&&dirs.length){
+    const testHarness=process.env.NODE_TEST_CONTEXT&&process.env.DUTY_SKIP_OFFLINE_INSTALL
+    if(!testHarness){
+      try{
+        run(packageRunner,'install','--offline','--frozen-lockfile','--ignore-scripts','--store-dir',store,'--package-import-method=copy')
+      }catch{
+        console.error('Offline workspace inputs unavailable or lockfile mismatch')
+        process.exit(126)
+      }
+    }
+    packages(false)
+  }else if(dirs.length){
+    console.log('Deferred to CI: package typecheck and package tests')
+  }
 }else if(task==='services'){
   for(const name of services)run('mvn','-B','-ntp','-f','services/'+name+'/pom.xml','verify')
 }else if(task==='ci'){
@@ -68,20 +110,6 @@ if(task==='syntax'){
   assert(/^pnpm@\d+\.\d+\.\d+$/.test(pm),'pin pnpm in package.json')
   run('npm','install','--global',pm)
   run('pnpm','install','--frozen-lockfile')
-  const script=(dir,key,...args)=>{
-    if(json(dir+'/package.json').scripts?.[key])run('pnpm','--dir',dir,'run',key,...args)
-  }
-  for(const key of ['contracts:validate','contracts:generate'])script('.',key)
-  for(const dir of dirs){
-    const s=json(dir+'/package.json').scripts
-    const build=s['build:mp-weixin']?'build:mp-weixin':'build'
-    assert(s.typecheck&&s[build],dir+' requires typecheck and build')
-    script(dir,'sync:weui')
-    script(dir,'typecheck')
-    if(s['test:unit'])script(dir,'test:unit',...(/vitest/.test(s['test:unit'])?['--run']:[]))
-    else script(dir,'test')
-    script(dir,build)
-    script(dir,'check:weui')
-  }
+  packages(true)
 }else throw Error('unknown check')
-console.log('passed',task,apps,services)
+console.log('passed',task==='test'?'workspace preflight':task,apps,services)
